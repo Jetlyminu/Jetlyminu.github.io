@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JETLY MINU — Avionics & Embedded Systems Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #121212;
+      --crimson: #FF2A2A;
+      --wire: rgba(255, 255, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: #F5F5F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .canvas-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Figma-style Agentic Wireframe Frame */
+    .agent-reveal {
+      position: relative;
+      border: 1px solid var(--wire);
+      transition: border-color 0.5s ease, background-color 0.5s ease;
+    }
+
+    .agent-reveal.revealed {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.xray-mode .agent-reveal {
+      border: 1px dashed #FF2A2A !important;
+      background: rgba(255, 42, 42, 0.04) !important;
+    }
+
+    /* Corner Anchor Handles */
+    .handle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #0A0A0A;
+      border: 1.5px solid #FF2A2A;
+      z-index: 20;
+      pointer-events: none;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .handle.tl { top: -4px; left: -4px; }
+    .handle.tr { top: -4px; right: -4px; }
+    .handle.bl { bottom: -4px; left: -4px; }
+    .handle.br { bottom: -4px; right: -4px; }
+
+    .agent-reveal.revealed .handle {
+      background: #FF2A2A;
+    }
+
+    /* Content Clip-Path Reveal */
+    .agent-content {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.15;
+      transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+
+    .agent-reveal.revealed .agent-content {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    /* Frame Dimension Badge */
+    .frame-tag {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    /* Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Portrait Blend into #0A0A0A */
+    .portrait-blend {
+      mask-image: linear-gradient(to bottom, black 62%, transparent 100%),
+                  radial-gradient(ellipse at center, black 55%, transparent 92%);
+      -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+      filter: contrast(1.08) saturate(1.05);
+    }
+
+    /* Floating Cursor Agents */
+    .agent-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform;
+      transition: opacity 0.3s ease;
+    }
+
+    body.swarm-off .agent-cursor {
+      opacity: 0 !important;
+    }
+  </style>
+</head>
+<body class="canvas-grid selection:bg-[#FF2A2A] selection:text-white">
+
+  <!-- Floating Pill Navbar -->
+  <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl">
+    <nav class="flex items-center justify-between px-5 py-2.5 rounded-full bg-[#121212]/85 backdrop-blur-md border border-white/10 shadow-2xl">
+      <a href="#top" class="flex items-center gap-2 font-mono-tech text-xs font-bold tracking-widest text-white">
+        <span class="w-2 h-2 rounded-full bg-[#FF2A2A] animate-pulse"></span>
+        JETLY.MINU
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-xs font-mono-tech text-neutral-400">
+        <a href="#philosophy" class="hover:text-white transition">01.FOCUS</a>
+        <a href="#projects" class="hover:text-white transition">02.PROJECTS</a>
+        <a href="#experience" class="hover:text-white transition">03.EXPERIENCE</a>
+        <a href="#toolkit" class="hover:text-white transition">04.TOOLKIT</a>
+      </div>
+      <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
+        HIRE / COLLAB
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative min-h-screen pt-28 pb-16 px-4 md:px-10 flex flex-col justify-between max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] text-neutral-400 border-b border-white/10 pb-3">
+      <span class="flex items-center gap-2">
+        <span class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
+        AVIONICS &amp; EMBEDDED SYSTEMS ENGINEER • KERALA, INDIA
+      </span>
+      <span>[ BUILD_STATUS: AGENTIC_SWARM_ACTIVE ]</span>
+    </div>
+
+    <div class="relative my-auto py-8 flex flex-col items-center justify-center">
+      <div class="absolute w-[340px] h-[340px] md:w-[520px] md:h-[520px] rounded-full bg-[#FF2A2A]/20 blur-[120px] pointer-events-none"></div>
+
+      <h1 class="font-display text-[22vw] md:text-[15.5rem] text-[#FF2A2A] select-none text-center tracking-tight z-0 leading-[0.84]">
+        JETLY<br/>MINU
+      </h1>
+
+      <div class="relative z-10 -mt-[28vw] md:-mt-[19rem] w-64 sm:w-72 md:w-80">
+        <div class="agent-reveal p-1 bg-[#0A0A0A]/40" data-frame="HERO_PORTRAIT_01">
+          <span class="frame-tag">Frame 01 • 320×420</span>
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content overflow-hidden">
+            <img
+              src="jetly_minu.jpeg"
+              alt="Jetly Minu"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.jpeg PATH</text></svg>';"
+              class="w-full h-[350px] md:h-[410px] object-cover object-top portrait-blend"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-20 w-full mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-5 agent-reveal p-5 bg-[#121212]/90" data-frame="BIO_SUMMARY">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content">
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Electronics &amp; Communication Engineer specializing in <span class="text-white font-semibold">Embedded C, Python, FPGA/Verilog, and Avionics Component Testing</span>. Bridging hardware reliability with scalable IoT systems.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3 font-mono-tech text-xs">
+              <a href="mailto:jetlyminu@gmail.com" class="text-[#FF2A2A] hover:underline">jetlyminu@gmail.com ↗</a>
+              <span class="text-neutral-600">|</span>
+              <a href="https://linkedin.com/in/jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">LinkedIn ↗</a>
+              <span class="text-neutral-600">|</span>
+              <a href="https://github.com/Jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-3 gap-3">
+          <div class="agent-reveal p-4 bg-[#121212]/80" data-frame="METRIC_01">
+            <span class="handle tl"></span><span class="handle tr"></span>
+            <span class="handle bl"></span><span class="handle br"></span>
+            <div class="agent-content">
+              <div class="font-display text-4xl md:text-5xl text-white">ISRO</div>
+              <div class="font-mono-tech text-[10px] text-neutral-400 mt-1">VSSC AVIONICS QDAC TRAINEE</div>
+            </div>
+          </div>
+          <div class="agent-reveal p-4 bg-[#121212]/80" data-frame="METRIC_02">
+            <span class="handle tl"></span><span class="handle tr"></span>
+            <span class="handle bl"></span><span class="handle br"></span>
+            <div class="agent-content">
+              <div class="font-display text-4xl md:text-5xl text-[#FF2A2A]">15+</div>
+              <div class="font-mono-tech text-[10px] text-neutral-400 mt-1">ENGINEERS &amp; TEAMS MENTORED</div>
+            </div>
+          </div>
+          <div class="agent-reveal p-4 bg-[#121212]/80" data-frame="METRIC_03">
+            <span class="handle tl"></span><span class="handle tr"></span>
+            <span class="handle bl"></span><span class="handle br"></span>
+            <div class="agent-content">
+              <div class="font-display text-4xl md:text-5xl text-white">+30%</div>
+              <div class="font-mono-tech text-[10px] text-neutral-400 mt-1">IEEE WORKSHOP GROWTH</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE TECH STACK MARQUEE -->
+  <div class="border-y border-white/10 bg-[#111111] py-4 overflow-hidden">
+    <div class="marquee-track font-display text-3xl md:text-4xl tracking-wider text-neutral-300">
+      <div class="flex items-center gap-10 pr-10">
+        <span>EMBEDDED C</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PYTHON</span><span class="text-[#FF2A2A]">✦</span>
+        <span>VERILOG &amp; VHDL</span><span class="text-[#FF2A2A]">✦</span>
+        <span>STM32 &amp; ESP32</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PCB DESIGN</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PROTEUS &amp; LTSPICE</span><span class="text-[#FF2A2A]">✦</span>
+        <span>FPGA</span><span class="text-[#FF2A2A]">✦</span>
+        <span>AVIONICS TESTING</span><span class="text-[#FF2A2A]">✦</span>
+      </div>
+      <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span>EMBEDDED C</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PYTHON</span><span class="text-[#FF2A2A]">✦</span>
+        <span>VERILOG &amp; VHDL</span><span class="text-[#FF2A2A]">✦</span>
+        <span>STM32 &amp; ESP32</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PCB DESIGN</span><span class="text-[#FF2A2A]">✦</span>
+        <span>PROTEUS &amp; LTSPICE</span><span class="text-[#FF2A2A]">✦</span>
+        <span>FPGA</span><span class="text-[#FF2A2A]">✦</span>
+        <span>AVIONICS TESTING</span><span class="text-[#FF2A2A]">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01. ENGINEERING PHILOSOPHY BENTO -->
+  <section id="philosophy" class="max-w-7xl mx-auto px-4 md:px-10 py-24">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <div class="font-mono-tech text-xs text-[#FF2A2A] mb-2">01 // CORE ARCHITECTURE</div>
+        <h2 class="font-display text-5xl md:text-7xl text-white">HARDWARE-FIRST PRECISION</h2>
+      </div>
+      <span class="hidden md:inline font-mono-tech text-xs text-neutral-500">[ BENTO_GRID_2X ]</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-6 agent-reveal p-7 bg-[#121212]" data-frame="BENTO_AVIONICS">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content">
+          <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">LAUNCH VEHICLE RELIABILITY</div>
+          <h3 class="font-display text-3xl text-white mb-3">SPACE-GRADE COMPONENT QUALIFICATION</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Hands-on screening and qualification of Operational Amplifiers, Current Drivers, Microcontrollers, and Linear/Digital ICs at <strong class="text-neutral-200">Vikram Sarabhai Space Centre (ISRO)</strong> for PSLV, GSLV, Mk III, and Gaganyaan launch vehicle programs.
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 agent-reveal p-7 bg-[#121212]" data-frame="BENTO_EMBEDDED">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content">
+          <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">FULL-STACK HARDWARE</div>
+          <h3 class="font-display text-3xl text-white mb-3">SCHEMATIC TO FIRMWARE DEPLOYMENT</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            End-to-end embedded product development across Arduino, ESP32/ESP8266, STM32, and Raspberry Pi—combining UART/I2C/SPI sensor integration, motor control, and custom PCB layouts verified in Proteus and LTspice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. INTERACTIVE PROJECT LIST -->
+  <section id="projects" class="max-w-7xl mx-auto px-4 md:px-10 py-16">
+    <div class="font-mono-tech text-xs text-[#FF2A2A] mb-2">02 // SELECTED BUILDS</div>
+    <h2 class="font-display text-5xl md:text-7xl text-white mb-10">FEATURED PROJECTS</h2>
+
+    <div class="divide-y divide-neutral-800 border-t border-b border-neutral-800">
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_WEVCS">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">MAR 2025 • INDUCTIVE POWER TRANSFER &amp; EMBEDDED C</div>
+            <h3 class="font-display text-3xl md:text-5xl text-white">WIRELESS EV CHARGING SYSTEM (WEvCS)</h3>
+            <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
+              Contactless inductive battery charging paired with a Bluetooth-controlled RC vehicle (Arduino Uno R3, HC-05, L298N/L293D motor drivers) programmed in Embedded C.
+            </p>
+          </div>
+          <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
+            ARDUINO + HC-05 + IPT
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_LFR_BOT">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">SEP 2024 • AUTONOMOUS ROBOTICS</div>
+            <h3 class="font-display text-3xl md:text-5xl text-white">AUTONOMOUS FOOD SERVING ROBOT (LFR)</h3>
+            <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
+              Line-following navigation robot engineered with IR sensor arrays, DC motors, and closed-loop path tracking for indoor service automation in hospitals and restaurants.
+            </p>
+          </div>
+          <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
+            IR SENSORS + MOTOR CONTROL
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_MYOSA">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">INTERNATIONAL MENTORSHIP • MYOSA 3.0 (SINGAPORE)</div>
+            <h3 class="font-display text-3xl md:text-5xl text-white">SMART HAIR COMB — TEAM FOLLICLE FUSION</h3>
+            <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
+              Technical mentorship on sensor integration, embedded firmware architecture, and hardware prototyping for international competition in Singapore.
+            </p>
+          </div>
+          <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
+            IOT + SENSOR FUSION
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. EXPERIENCE & EDUCATION TIMELINE -->
+  <section id="experience" class="max-w-7xl mx-auto px-4 md:px-10 py-20">
+    <div class="font-mono-tech text-xs text-[#FF2A2A] mb-2">03 // TRACK RECORD</div>
+    <h2 class="font-display text-5xl md:text-7xl text-white mb-10">EXPERIENCE &amp; CREDENTIALS</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_ISRO">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content">
+            <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-xs text-[#FF2A2A]">
+              <span>JAN 2026 — PRESENT</span>
+              <span>VIKRAM SARABHAI SPACE CENTRE (ISRO)</span>
+            </div>
+            <h3 class="font-display text-2xl text-white mt-1">APPRENTICESHIP TRAINEE — AVIONICS QUALITY (QDAC)</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside">
+              <li>Screened Op-Amps, Current Drivers, Microcontrollers &amp; Linear/Digital devices for PSLV, GSLV, Mk III &amp; Gaganyaan.</li>
+              <li>Developed test setups and operated Linear Test Systems, SZ Systems, DMMs, and DSOs.</li>
+              <li>Authored qualification reports for industrial electronic device induction in launch vehicles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_FREELANCE">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content">
+            <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-xs text-[#FF2A2A]">
+              <span>FEB 2023 — PRESENT</span>
+              <span>CONSULTANCY &amp; WORKSHOPS</span>
+            </div>
+            <h3 class="font-display text-2xl text-white mt-1">EMBEDDED SYSTEMS &amp; IOT CONSULTANT / FACILITATOR</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside">
+              <li>Engineered Arduino, ESP32/ESP8266, motor control, and wireless telemetry systems.</li>
+              <li>Guided 15+ engineering students through hardware debugging, coding, and technical documentation.</li>
+              <li>Delivered hands-on Embedded Systems &amp; IoT workshops with live hardware demonstrations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_IEEE">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content">
+            <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-xs text-[#FF2A2A]">
+              <span>JAN 2024 — MAR 2025</span>
+              <span>COLLEGE OF ENGINEERING ATTINGAL</span>
+            </div>
+            <h3 class="font-display text-2xl text-white mt-1">CHAIRMAN — IEEE COMPUTER SOCIETY (CEAL)</h3>
+            <p class="mt-2 text-sm text-neutral-400">
+              Spearheaded technical competitions, hands-on workshops, and student engagement initiatives—boosting workshop participation by <span class="text-white font-semibold">30%</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EDU_STACK">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content space-y-4">
+            <div class="font-mono-tech text-xs text-[#FF2A2A]">ACADEMIC DEGREES</div>
+            <div>
+              <h4 class="font-semibold text-white">B.Tech — Electronics &amp; Communication Engineering</h4>
+              <p class="text-xs text-neutral-400">College of Engineering Attingal • 2022 – 2025</p>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+              <h4 class="font-semibold text-white">B.Tech Minor — Computer Science Engineering (ML)</h4>
+              <p class="text-xs text-neutral-400">College of Engineering Attingal • 2022 – 2025</p>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+              <h4 class="font-semibold text-white">Diploma — Electronics &amp; Communication Engineering</h4>
+              <p class="text-xs text-neutral-400">MGM Polytechnic College, Kilimanoor • 2019 – 2022</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="TRAINING_STACK">
+          <span class="handle tl"></span><span class="handle tr"></span>
+          <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-content space-y-4">
+            <div class="font-mono-tech text-xs text-[#FF2A2A]">INDUSTRIAL TRAINING</div>
+            <div>
+              <h4 class="font-semibold text-white">Embedded Programming &amp; IoT (15-Day Training)</h4>
+              <p class="text-xs text-neutral-400">Arun Systems (QubyTech), Tirunelveli</p>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+              <h4 class="font-semibold text-white">Telecom Technologies (5-Day Training)</h4>
+              <p class="text-xs text-neutral-400">BSNL, Thiruvananthapuram</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. TECHNICAL TOOLKIT MATRIX -->
+  <section id="toolkit" class="max-w-7xl mx-auto px-4 md:px-10 py-16">
+    <div class="font-mono-tech text-xs text-[#FF2A2A] mb-2">04 // STACK &amp; INSTRUMENTATION</div>
+    <h2 class="font-display text-5xl md:text-7xl text-white mb-10">TECHNICAL TOOLKIT</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="agent-reveal p-6 bg-[#121212]" data-frame="SKILL_LANG">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content">
+          <div class="font-mono-tech text-xs text-[#FF2A2A] mb-4">PROGRAMMING &amp; HDL</div>
+          <div class="flex flex-wrap gap-2 font-mono-tech text-xs">
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Python</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Embedded C</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">C / C++</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Verilog</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">VHDL</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">HTML / CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-reveal p-6 bg-[#121212]" data-frame="SKILL_HW">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content">
+          <div class="font-mono-tech text-xs text-[#FF2A2A] mb-4">EMBEDDED &amp; PROTOCOLS</div>
+          <div class="flex flex-wrap gap-2 font-mono-tech text-xs">
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">ESP32 / ESP8266</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">STM32</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Arduino</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Raspberry Pi</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">FPGA</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">UART / I2C / SPI</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">PCB Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-reveal p-6 bg-[#121212]" data-frame="SKILL_EDA">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <div class="agent-content">
+          <div class="font-mono-tech text-xs text-[#FF2A2A] mb-4">EDA, SIM &amp; LAB GEAR</div>
+          <div class="flex flex-wrap gap-2 font-mono-tech text-xs">
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Proteus</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">LTspice</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Questa Sim</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">MATLAB</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">DSO &amp; DMM</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10">Linear / SZ Test Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FOOTER WITH SWARMING CURSOR ORBIT -->
+  <footer id="contact" class="relative py-28 px-4 text-center overflow-hidden border-t border-white/10 mt-12">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,42,42,0.16),transparent_65%)] pointer-events-none"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">[ MULTI-AGENT SWARM READY ]</div>
+      <h2 class="font-display text-6xl md:text-8xl text-white mb-6">
+        LET'S BUILD SOMETHING BOLD.
+      </h2>
+      <p class="text-neutral-400 text-sm md:text-base max-w-xl mx-auto mb-8">
+        Available for embedded systems engineering, avionics &amp; hardware testing roles, PCB/IoT consulting, and technical workshops.
+      </p>
+      <div id="orbit-anchor" class="inline-flex flex-wrap items-center justify-center gap-4">
+        <a href="mailto:jetlyminu@gmail.com" class="px-8 py-4 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition shadow-lg shadow-red-600/30">
+            jetlyminu@gmail.com
+        </a>
+        <a href="tel:+918943206090" class="px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-mono-tech text-xs tracking-widest transition">
+          +91 8943206090
+        </a>
+      </div>
+      <div class="mt-16 font-mono-tech text-[11px] text-neutral-500">
+        © 2026 JETLY MINU • THIRUVANANTHAPURAM, KERALA, INDIA
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING AGENT CONTROL DOCK -->
+  <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-full bg-[#121212]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[11px]">
+    <button id="btn-replay" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#FF2A2A] text-white transition cursor-pointer">
+      ↻ REPLAY
+    </button>
+    <button id="btn-swarm" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-emerald-400 transition cursor-pointer">
+      SWARM: ON
+    </button>
+    <button id="btn-xray" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer">
+      X-RAY
+    </button>
+  </div>
+
+  <!-- MULTI-AGENT CURSOR ENGINE -->
+  <script>
+    (function () {
+      const agentsConfig = [
+        { name: 'Agent 01 • PCB', color: '#FF2A2A' },
+        { name: 'UI Bot', color: '#00E5FF' },
+        { name: 'HDL Synth', color: '#A855F7' },
+        { name: 'Firmware', color: '#10B981' },
+        { name: 'QDAC Test', color: '#F59E0B' },
+        { name: 'Layout AI', color: '#EC4899' }
+      ];
+
+      const agents = agentsConfig.map((cfg, i) => {
+        const el = document.createElement('div');
+        el.className = 'agent-cursor';
+        el.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="${cfg.color}" stroke="#0A0A0A" stroke-width="1.5">
+            <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z"/>
+          </svg>
+          <span style="background:${cfg.color};color:#0A0A0A" class="ml-3 -mt-1 inline-block px-2 py-0.5 rounded-full font-mono-tech text-[10px] font-bold shadow-lg whitespace-nowrap">
+            ${cfg.name}
+          </span>
+        `;
+        document.body.appendChild(el);
+        return {
+          el,
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          tx: window.innerWidth / 2,
+          ty: window.innerHeight / 2,
+          angle: (i / agentsConfig.length) * Math.PI * 2,
+          speed: 0.055 + (i % 3) * 0.015
+        };
+      });
+
+      const frames = Array.from(document.querySelectorAll('.agent-reveal'));
+      const orbitAnchor = document.getElementById('orbit-anchor');
+
+      function revealInView() {
+        const vh = window.innerHeight;
+        frames.forEach((frame) => {
+          const rect = frame.getBoundingClientRect();
+          if (rect.top < vh * 0.88 && rect.bottom > 0) {
+            frame.classList.add('revealed');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', revealInView, { passive: true });
+      window.addEventListener('load', revealInView);
+      revealInView();
+
+      function animate(time) {
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const visibleFrames = frames.filter((f) => {
+          const r = f.getBoundingClientRect();
+          return r.top < vh * 0.9 && r.bottom > vh * 0.05;
+        });
+
+        const anchorRect = orbitAnchor.getBoundingClientRect();
+        const inFooter = anchorRect.top < vh && anchorRect.bottom > 0;
+
+        agents.forEach((agent, idx) => {
+          if (inFooter) {
+            const cx = anchorRect.left + anchorRect.width / 2;
+            const cy = anchorRect.top + anchorRect.height / 2;
+            const a = time * 0.0018 + agent.angle;
+            agent.tx = cx + Math.cos(a) * (anchorRect.width * 0.55 + 50);
+            agent.ty = cy + Math.sin(a) * 68;
+          } else if (visibleFrames.length > 0) {
+            const targetFrame = visibleFrames[idx % visibleFrames.length];
+            const r = targetFrame.getBoundingClientRect();
+            const corner = idx % 4;
+            agent.tx = corner === 1 || corner === 3 ? r.right : r.left;
+            agent.ty = corner === 2 || corner === 3 ? r.bottom : r.top;
+          } else {
+            agent.tx = vw * 0.5 + Math.cos(time * 0.001 + idx) * 200;
+            agent.ty = vh * 0.4 + Math.sin(time * 0.0012 + idx) * 120;
+          }
+
+          agent.x += (agent.tx - agent.x) * agent.speed;
+          agent.y += (agent.ty - agent.y) * agent.speed;
+          agent.el.style.transform = `translate3d(${agent.x.toFixed(1)}px, ${agent.y.toFixed(1)}px, 0)`;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        frames.forEach((f) => f.classList.remove('revealed'));
+        setTimeout(revealInView, 180);
+      });
+
+      const btnSwarm = document.getElementById('btn-swarm');
+      btnSwarm.addEventListener('click', () => {
+        const off = document.body.classList.toggle('swarm-off');
+        btnSwarm.textContent = off ? 'SWARM: OFF' : 'SWARM: ON';
+        btnSwarm.classList.toggle('text-emerald-400', !off);
+        btnSwarm.classList.toggle('text-neutral-400', off);
+      });
+
+      document.getElementById('btn-xray').addEventListener('click', () => {
+        document.body.classList.toggle('xray-mode');
+      });
+    })();
+  </script>
+</body>
+</html>
