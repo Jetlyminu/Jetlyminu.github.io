@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JETLY MINU — Avionics & Embedded Systems Engineer</title>
+  <title>JETLY MINU — Avionics &   Embedded Systems Engineer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg: #0A0A0A;
@@ -16,7 +19,9 @@
       --wire: rgba(255, 255, 255, 0.16);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       background-color: var(--bg);
@@ -71,10 +76,26 @@
       pointer-events: none;
       transition: transform 0.3s ease, background-color 0.3s ease;
     }
-    .handle.tl { top: -4px; left: -4px; }
-    .handle.tr { top: -4px; right: -4px; }
-    .handle.bl { bottom: -4px; left: -4px; }
-    .handle.br { bottom: -4px; right: -4px; }
+
+    .handle.tl {
+      top: -4px;
+      left: -4px;
+    }
+
+    .handle.tr {
+      top: -4px;
+      right: -4px;
+    }
+
+    .handle.bl {
+      bottom: -4px;
+      left: -4px;
+    }
+
+    .handle.br {
+      bottom: -4px;
+      right: -4px;
+    }
 
     .agent-reveal.revealed .handle {
       background: #FF2A2A;
@@ -106,14 +127,21 @@
 
     /* Infinite Marquee */
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
+
     .marquee-track {
       display: flex;
       width: max-content;
       animation: marqueeScroll 24s linear infinite;
     }
+
     .marquee-track:hover {
       animation-play-state: paused;
     }
@@ -121,7 +149,7 @@
     /* Portrait Blend into #0A0A0A */
     .portrait-blend {
       mask-image: linear-gradient(to bottom, black 62%, transparent 100%),
-                  radial-gradient(ellipse at center, black 55%, transparent 92%);
+        radial-gradient(ellipse at center, black 55%, transparent 92%);
       -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
       filter: contrast(1.08) saturate(1.05);
     }
@@ -137,16 +165,35 @@
       transition: opacity 0.3s ease;
     }
 
+    .cursor-arrow {
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+    }
+
+    .cursor-badge {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .agent-cursor.flipped .cursor-badge {
+      left: auto;
+      right: 6px;
+    }
+
     body.swarm-off .agent-cursor {
       opacity: 0 !important;
     }
   </style>
 </head>
+
 <body class="canvas-grid selection:bg-[#FF2A2A] selection:text-white">
 
   <!-- Floating Pill Navbar -->
   <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl">
-    <nav class="flex items-center justify-between px-5 py-2.5 rounded-full bg-[#121212]/85 backdrop-blur-md border border-white/10 shadow-2xl">
+    <nav
+      class="flex items-center justify-between px-5 py-2.5 rounded-full bg-[#121212]/85 backdrop-blur-md border border-white/10 shadow-2xl">
       <a href="#top" class="flex items-center gap-2 font-mono-tech text-xs font-bold tracking-widest text-white">
         <span class="w-2 h-2 rounded-full bg-[#FF2A2A] animate-pulse"></span>
         JETLY.MINU
@@ -157,41 +204,56 @@
         <a href="#experience" class="hover:text-white transition">03.EXPERIENCE</a>
         <a href="#toolkit" class="hover:text-white transition">04.TOOLKIT</a>
       </div>
-      <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
+      <a href="#contact"
+        class="px-3.5 py-1.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
         HIRE / COLLAB
       </a>
     </nav>
   </header>
 
   <!-- HERO SECTION -->
-  <section id="top" class="relative min-h-screen pt-28 pb-16 px-4 md:px-10 flex flex-col justify-between max-w-7xl mx-auto">
-    <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] text-neutral-400 border-b border-white/10 pb-3">
-      <span class="flex items-center gap-2">
-        <span class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
-        AVIONICS &amp; EMBEDDED SYSTEMS ENGINEER • KERALA, INDIA
+  <section id="top"
+    class="relative min-h-screen pt-24 md:pt-28 pb-16 px-4 md:px-10 flex flex-col justify-between max-w-7xl mx-auto">
+    <div
+      class="flex items-center justify-between gap-2 font-mono-tech text-[10px] sm:text-[11px] text-neutral-400 border-b border-white/10 pb-3">
+      <span class="flex items-center gap-2 truncate">
+        <span class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
+        <span class="truncate">AVIONICS &amp; EMBEDDED SYSTEMS ENGINEER • KERALA, INDIA</span>
       </span>
-      <span>[ BUILD_STATUS: AGENTIC_SWARM_ACTIVE ]</span>
+      <span class="hidden sm:inline shrink-0 text-neutral-500">[ BUILD_STATUS: AGENTIC_SWARM_ACTIVE ]</span>
+      <span class="sm:hidden text-[9px] text-emerald-400 font-bold shrink-0">[ SWARM_ACTIVE ]</span>
     </div>
 
-    <div class="relative my-auto py-8 flex flex-col items-center justify-center">
-      <div class="absolute w-[340px] h-[340px] md:w-[520px] md:h-[520px] rounded-full bg-[#FF2A2A]/20 blur-[120px] pointer-events-none"></div>
+    <div class="relative my-auto py-6 md:py-8 flex flex-col items-center justify-center">
+      <div
+        class="absolute w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] md:w-[520px] md:h-[520px] rounded-full bg-[#FF2A2A]/20 blur-[100px] md:blur-[120px] pointer-events-none">
+      </div>
 
-      <h1 class="font-display text-[22vw] md:text-[15.5rem] text-[#FF2A2A] select-none text-center tracking-tight z-0 leading-[0.84]">
-        JETLY<br/>MINU
+      <!-- Desktop Backdrop Title (Hidden on mobile) -->
+      <h1
+        class="hidden md:block font-display text-[15.5rem] text-[#FF2A2A] select-none text-center tracking-tight z-0 leading-[0.84]">
+        JETLY<br />MINU
       </h1>
 
-      <div class="relative z-10 -mt-[28vw] md:-mt-[19rem] w-64 sm:w-72 md:w-80">
-        <div class="agent-reveal p-1 bg-[#0A0A0A]/40" data-frame="HERO_PORTRAIT_01">
+      <!-- Hero Portrait Card -->
+      <div class="relative z-10 mt-4 md:-mt-[19rem] w-64 sm:w-72 md:w-80">
+        <div class="agent-reveal p-1 bg-[#0A0A0A]/60 backdrop-blur-sm" data-frame="HERO_PORTRAIT_01">
           <span class="frame-tag">Frame 01 • 320×420</span>
           <span class="handle tl"></span><span class="handle tr"></span>
           <span class="handle bl"></span><span class="handle br"></span>
-          <div class="agent-content overflow-hidden">
-            <img
-              src="jetly_minu.jpeg"
-              alt="Jetly Minu"
+          <div class="agent-content overflow-hidden relative">
+            <img src="jetly_minu.jpeg" alt="Jetly Minu"
               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.jpeg PATH</text></svg>';"
-              class="w-full h-[350px] md:h-[410px] object-cover object-top portrait-blend"
-            />
+              class="w-full h-[360px] md:h-[410px] object-cover object-top portrait-blend" />
+            <!-- Mobile: Name ON THE BOTTOM of the photo, ON TOP OF THE PHOTO (not under it) -->
+            <div class="md:hidden absolute bottom-0 left-0 right-0 z-20 pb-3 pt-10 px-3 text-center bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent pointer-events-none">
+              <h1 class="font-display text-4xl sm:text-5xl text-[#FF2A2A] tracking-tight leading-none drop-shadow-[0_2px_12px_rgba(255,42,42,0.4)]">
+                JETLY MINU
+              </h1>
+              <div class="font-mono-tech text-[9px] text-neutral-300 tracking-widest mt-1 uppercase">
+                Avionics &amp; Embedded Systems
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -202,14 +264,18 @@
           <span class="handle bl"></span><span class="handle br"></span>
           <div class="agent-content">
             <p class="text-sm text-neutral-300 leading-relaxed">
-              Electronics &amp; Communication Engineer specializing in <span class="text-white font-semibold">Embedded C, Python, FPGA/Verilog, and Avionics Component Testing</span>. Bridging hardware reliability with scalable IoT systems.
+              Electronics &amp; Communication Engineer specializing in <span class="text-white font-semibold">Embedded
+                C, Python, FPGA/Verilog, and Avionics Component Testing</span>. Bridging hardware reliability with
+              scalable IoT systems.
             </p>
             <div class="mt-4 flex flex-wrap gap-3 font-mono-tech text-xs">
               <a href="mailto:jetlyminu@gmail.com" class="text-[#FF2A2A] hover:underline">jetlyminu@gmail.com ↗</a>
               <span class="text-neutral-600">|</span>
-              <a href="https://linkedin.com/in/jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">LinkedIn ↗</a>
+              <a href="https://linkedin.com/in/jetlyminu" target="_blank"
+                class="text-neutral-300 hover:text-white">LinkedIn ↗</a>
               <span class="text-neutral-600">|</span>
-              <a href="https://github.com/Jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">GitHub ↗</a>
+              <a href="https://github.com/Jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">GitHub
+                ↗</a>
             </div>
           </div>
         </div>
@@ -288,7 +354,9 @@
           <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">LAUNCH VEHICLE RELIABILITY</div>
           <h3 class="font-display text-3xl text-white mb-3">SPACE-GRADE COMPONENT QUALIFICATION</h3>
           <p class="text-sm text-neutral-400 leading-relaxed">
-            Hands-on screening and qualification of Operational Amplifiers, Current Drivers, Microcontrollers, and Linear/Digital ICs at <strong class="text-neutral-200">Vikram Sarabhai Space Centre (ISRO)</strong> for PSLV, GSLV, Mk III, and Gaganyaan launch vehicle programs.
+            Hands-on screening and qualification of Operational Amplifiers, Current Drivers, Microcontrollers, and
+            Linear/Digital ICs at <strong class="text-neutral-200">Vikram Sarabhai Space Centre (ISRO)</strong> for
+            PSLV, GSLV, Mk III, and Gaganyaan launch vehicle programs.
           </p>
         </div>
       </div>
@@ -300,7 +368,8 @@
           <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">FULL-STACK HARDWARE</div>
           <h3 class="font-display text-3xl text-white mb-3">SCHEMATIC TO FIRMWARE DEPLOYMENT</h3>
           <p class="text-sm text-neutral-400 leading-relaxed">
-            End-to-end embedded product development across Arduino, ESP32/ESP8266, STM32, and Raspberry Pi—combining UART/I2C/SPI sensor integration, motor control, and custom PCB layouts verified in Proteus and LTspice.
+            End-to-end embedded product development across Arduino, ESP32/ESP8266, STM32, and Raspberry Pi—combining
+            UART/I2C/SPI sensor integration, motor control, and custom PCB layouts verified in Proteus and LTspice.
           </p>
         </div>
       </div>
@@ -313,15 +382,18 @@
     <h2 class="font-display text-5xl md:text-7xl text-white mb-10">FEATURED PROJECTS</h2>
 
     <div class="divide-y divide-neutral-800 border-t border-b border-neutral-800">
-      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_WEVCS">
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8"
+        data-frame="PRJ_WEVCS">
         <span class="handle tl"></span><span class="handle tr"></span>
         <span class="handle bl"></span><span class="handle br"></span>
         <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">MAR 2025 • INDUCTIVE POWER TRANSFER &amp; EMBEDDED C</div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">MAR 2025 • INDUCTIVE
+              POWER TRANSFER &amp; EMBEDDED C</div>
             <h3 class="font-display text-3xl md:text-5xl text-white">WIRELESS EV CHARGING SYSTEM (WEvCS)</h3>
             <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
-              Contactless inductive battery charging paired with a Bluetooth-controlled RC vehicle (Arduino Uno R3, HC-05, L298N/L293D motor drivers) programmed in Embedded C.
+              Contactless inductive battery charging paired with a Bluetooth-controlled RC vehicle (Arduino Uno R3,
+              HC-05, L298N/L293D motor drivers) programmed in Embedded C.
             </p>
           </div>
           <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
@@ -330,15 +402,18 @@
         </div>
       </div>
 
-      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_LFR_BOT">
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8"
+        data-frame="PRJ_LFR_BOT">
         <span class="handle tl"></span><span class="handle tr"></span>
         <span class="handle bl"></span><span class="handle br"></span>
         <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">SEP 2024 • AUTONOMOUS ROBOTICS</div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">SEP 2024 • AUTONOMOUS
+              ROBOTICS</div>
             <h3 class="font-display text-3xl md:text-5xl text-white">AUTONOMOUS FOOD SERVING ROBOT (LFR)</h3>
             <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
-              Line-following navigation robot engineered with IR sensor arrays, DC motors, and closed-loop path tracking for indoor service automation in hospitals and restaurants.
+              Line-following navigation robot engineered with IR sensor arrays, DC motors, and closed-loop path tracking
+              for indoor service automation in hospitals and restaurants.
             </p>
           </div>
           <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
@@ -347,15 +422,18 @@
         </div>
       </div>
 
-      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8" data-frame="PRJ_MYOSA">
+      <div class="agent-reveal group transition-colors duration-300 hover:bg-[#FF2A2A] px-4 py-8"
+        data-frame="PRJ_MYOSA">
         <span class="handle tl"></span><span class="handle tr"></span>
         <span class="handle bl"></span><span class="handle br"></span>
         <div class="agent-content flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">INTERNATIONAL MENTORSHIP • MYOSA 3.0 (SINGAPORE)</div>
+            <div class="font-mono-tech text-xs text-neutral-400 group-hover:text-white/80 mb-1">INTERNATIONAL MENTORSHIP
+              • MYOSA 3.0 (SINGAPORE)</div>
             <h3 class="font-display text-3xl md:text-5xl text-white">SMART HAIR COMB — TEAM FOLLICLE FUSION</h3>
             <p class="text-sm text-neutral-400 group-hover:text-white/90 mt-2 max-w-2xl">
-              Technical mentorship on sensor integration, embedded firmware architecture, and hardware prototyping for international competition in Singapore.
+              Technical mentorship on sensor integration, embedded firmware architecture, and hardware prototyping for
+              international competition in Singapore.
             </p>
           </div>
           <div class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 text-white self-start md:self-center">
@@ -383,7 +461,8 @@
             </div>
             <h3 class="font-display text-2xl text-white mt-1">APPRENTICESHIP TRAINEE — AVIONICS QUALITY (QDAC)</h3>
             <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside">
-              <li>Screened Op-Amps, Current Drivers, Microcontrollers &amp; Linear/Digital devices for PSLV, GSLV, Mk III &amp; Gaganyaan.</li>
+              <li>Screened Op-Amps, Current Drivers, Microcontrollers &amp; Linear/Digital devices for PSLV, GSLV, Mk
+                III &amp; Gaganyaan.</li>
               <li>Developed test setups and operated Linear Test Systems, SZ Systems, DMMs, and DSOs.</li>
               <li>Authored qualification reports for industrial electronic device induction in launch vehicles.</li>
             </ul>
@@ -417,7 +496,8 @@
             </div>
             <h3 class="font-display text-2xl text-white mt-1">CHAIRMAN — IEEE COMPUTER SOCIETY (CEAL)</h3>
             <p class="mt-2 text-sm text-neutral-400">
-              Spearheaded technical competitions, hands-on workshops, and student engagement initiatives—boosting workshop participation by <span class="text-white font-semibold">30%</span>.
+              Spearheaded technical competitions, hands-on workshops, and student engagement initiatives—boosting
+              workshop participation by <span class="text-white font-semibold">30%</span>.
             </p>
           </div>
         </div>
@@ -522,20 +602,25 @@
 
   <!-- CTA FOOTER WITH SWARMING CURSOR ORBIT -->
   <footer id="contact" class="relative py-28 px-4 text-center overflow-hidden border-t border-white/10 mt-12">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,42,42,0.16),transparent_65%)] pointer-events-none"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,42,42,0.16),transparent_65%)] pointer-events-none">
+    </div>
     <div class="relative z-10 max-w-4xl mx-auto">
       <div class="font-mono-tech text-xs text-[#FF2A2A] mb-3">[ MULTI-AGENT SWARM READY ]</div>
       <h2 class="font-display text-6xl md:text-8xl text-white mb-6">
         LET'S BUILD SOMETHING BOLD.
       </h2>
       <p class="text-neutral-400 text-sm md:text-base max-w-xl mx-auto mb-8">
-        Available for embedded systems engineering, avionics &amp; hardware testing roles, PCB/IoT consulting, and technical workshops.
+        Available for embedded systems engineering, avionics &amp; hardware testing roles, PCB/IoT consulting, and
+        technical workshops.
       </p>
       <div id="orbit-anchor" class="inline-flex flex-wrap items-center justify-center gap-4">
-        <a href="mailto:jetlyminu@gmail.com" class="px-8 py-4 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition shadow-lg shadow-red-600/30">
-            jetlyminu@gmail.com
+        <a href="mailto:jetlyminu@gmail.com"
+          class="px-8 py-4 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition shadow-lg shadow-red-600/30">
+          jetlyminu@gmail.com
         </a>
-        <a href="tel:+918943206090" class="px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-mono-tech text-xs tracking-widest transition">
+        <a href="tel:+918943206090"
+          class="px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-mono-tech text-xs tracking-widest transition">
           +91 8943206090
         </a>
       </div>
@@ -546,14 +631,18 @@
   </footer>
 
   <!-- FLOATING AGENT CONTROL DOCK -->
-  <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-full bg-[#121212]/90 backdrop-blur-md border border-white/15 font-mono-tech text-[11px]">
-    <button id="btn-replay" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#FF2A2A] text-white transition cursor-pointer">
+  <div
+    class="fixed bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0 z-50 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-full bg-[#121212]/90 backdrop-blur-md border border-white/15 shadow-2xl font-mono-tech text-[10px] sm:text-[11px]">
+    <button id="btn-replay"
+      class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#FF2A2A] text-white transition cursor-pointer">
       ↻ REPLAY
     </button>
-    <button id="btn-swarm" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-emerald-400 transition cursor-pointer">
+    <button id="btn-swarm"
+      class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-emerald-400 transition cursor-pointer">
       SWARM: ON
     </button>
-    <button id="btn-xray" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer">
+    <button id="btn-xray"
+      class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer">
       X-RAY
     </button>
   </div>
@@ -562,45 +651,97 @@
   <script>
     (function () {
       const agentsConfig = [
-        { name: 'Agent 01 • PCB', color: '#FF2A2A' },
-        { name: 'UI Bot', color: '#00E5FF' },
-        { name: 'HDL Synth', color: '#A855F7' },
-        { name: 'Firmware', color: '#10B981' },
-        { name: 'QDAC Test', color: '#F59E0B' },
-        { name: 'Layout AI', color: '#EC4899' }
+        {
+          name: 'Agent 01 • PCB',
+          color: '#FF2A2A',
+          roles: ['INSPECTING', 'TRACE_OK', 'NET_CHECK', 'DRC_PASS'],
+          desktopOnly: false
+        },
+        {
+          name: 'HDL Synth',
+          color: '#A855F7',
+          roles: ['SYNTH_OK', 'TIMING_MET', 'FPGA_CORE', 'LUT_VERIFIED'],
+          desktopOnly: false
+        },
+        {
+          name: 'Firmware',
+          color: '#10B981',
+          roles: ['IO_ACTIVE', 'TELEMETRY', 'UART_SYNC', 'I2C_READY'],
+          desktopOnly: true
+        },
+        {
+          name: 'QDAC Test',
+          color: '#F59E0B',
+          roles: ['QUAL_PASS', 'ISRO_SPEC', 'SCREENED', 'VSSC_OK'],
+          desktopOnly: true
+        },
+        {
+          name: 'UI Bot',
+          color: '#00E5FF',
+          roles: ['CALIBRATING', 'ALIGN_GRID', 'VIEW_SYNC'],
+          desktopOnly: true
+        },
+        {
+          name: 'Layout AI',
+          color: '#EC4899',
+          roles: ['NET_ROUTE', 'BGA_ESCAPE', 'DRC_CLEAN'],
+          desktopOnly: true
+        }
       ];
 
       const agents = agentsConfig.map((cfg, i) => {
         const el = document.createElement('div');
-        el.className = 'agent-cursor';
+        el.className = 'agent-cursor select-none';
         el.innerHTML = `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="${cfg.color}" stroke="#0A0A0A" stroke-width="1.5">
+          <svg class="cursor-arrow transition-transform duration-200" width="16" height="16" viewBox="0 0 24 24" fill="${cfg.color}" stroke="#0A0A0A" stroke-width="1.5">
             <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z"/>
           </svg>
-          <span style="background:${cfg.color};color:#0A0A0A" class="ml-3 -mt-1 inline-block px-2 py-0.5 rounded-full font-mono-tech text-[10px] font-bold shadow-lg whitespace-nowrap">
-            ${cfg.name}
-          </span>
+          <div class="cursor-badge inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono-tech text-[9px] sm:text-[10px] font-bold shadow-lg shadow-black/70 whitespace-nowrap" style="background:${cfg.color};color:#0A0A0A">
+            <span>${cfg.name}</span>
+            <span class="cursor-role opacity-75 text-[8px] tracking-tighter uppercase font-semibold border-l border-black/25 pl-1.5">${cfg.roles[0]}</span>
+          </div>
         `;
         document.body.appendChild(el);
         return {
           el,
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          tx: window.innerWidth / 2,
-          ty: window.innerHeight / 2,
-          angle: (i / agentsConfig.length) * Math.PI * 2,
-          speed: 0.055 + (i % 3) * 0.015
+          cfg,
+          desktopOnly: cfg.desktopOnly,
+          x: 40 + i * 50,
+          y: 120 + i * 40,
+          tx: 100,
+          ty: 100,
+          targetEl: null,
+          offsetType: i % 4,
+          dwellUntil: 0,
+          speed: 0.046 + (i % 3) * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          isFlipped: false
         };
       });
 
       const frames = Array.from(document.querySelectorAll('.agent-reveal'));
       const orbitAnchor = document.getElementById('orbit-anchor');
 
+      // Responsive Swarm Density: on mobile, run only 2 clean, high-intent agents
+      function updateAgentVisibility() {
+        const isMobile = window.innerWidth < 768;
+        agents.forEach((agent) => {
+          if (isMobile && agent.desktopOnly) {
+            agent.el.style.display = 'none';
+          } else {
+            agent.el.style.display = '';
+          }
+        });
+      }
+
+      window.addEventListener('resize', updateAgentVisibility, { passive: true });
+      updateAgentVisibility();
+
       function revealInView() {
         const vh = window.innerHeight;
         frames.forEach((frame) => {
           const rect = frame.getBoundingClientRect();
-          if (rect.top < vh * 0.88 && rect.bottom > 0) {
+          if (rect.top < vh * 0.90 && rect.bottom > 0) {
             frame.classList.add('revealed');
           }
         });
@@ -610,38 +751,130 @@
       window.addEventListener('load', revealInView);
       revealInView();
 
+      function getFrameTarget(agent, frame, time) {
+        const r = frame.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const isMobile = vw < 768;
+
+        // Intentional inspection locations along perimeter, avoiding text & face
+        let tx = r.left;
+        let ty = r.top;
+
+        switch (agent.offsetType) {
+          case 0: // Above top-left perimeter
+            tx = isMobile ? r.left + 10 : r.left + 20;
+            ty = r.top - (isMobile ? 26 : 28);
+            break;
+          case 1: // Above top-right perimeter
+            tx = isMobile ? r.right - 26 : r.right - 32;
+            ty = r.top - (isMobile ? 26 : 28);
+            break;
+          case 2: // Below bottom-left perimeter
+            tx = isMobile ? r.left + 12 : r.left + 20;
+            ty = r.bottom + (isMobile ? 12 : 16);
+            break;
+          case 3: // Below bottom-right perimeter
+            tx = isMobile ? r.right - 30 : r.right - 36;
+            ty = r.bottom + (isMobile ? 12 : 16);
+            break;
+        }
+
+        const driftX = Math.cos(time * 0.0016 + agent.phase) * (isMobile ? 3 : 5);
+        const driftY = Math.sin(time * 0.0020 + agent.phase) * (isMobile ? 2.5 : 4);
+
+        return { x: tx + driftX, y: ty + driftY };
+      }
+
+      frames.forEach((frame) => {
+        frame.addEventListener('mouseenter', () => {
+          if (agents.length > 0) {
+            agents[0].targetEl = frame;
+            agents[0].dwellUntil = performance.now() + 3500;
+          }
+        });
+      });
+
       function animate(time) {
         const vh = window.innerHeight;
         const vw = window.innerWidth;
+        const isMobile = vw < 768;
+
         const visibleFrames = frames.filter((f) => {
           const r = f.getBoundingClientRect();
-          return r.top < vh * 0.9 && r.bottom > vh * 0.05;
+          return r.top < vh * 0.88 && r.bottom > vh * 0.08;
         });
 
-        const anchorRect = orbitAnchor.getBoundingClientRect();
-        const inFooter = anchorRect.top < vh && anchorRect.bottom > 0;
+        const anchorRect = orbitAnchor ? orbitAnchor.getBoundingClientRect() : null;
+        const inFooter = anchorRect && anchorRect.top < vh && anchorRect.bottom > 0;
 
-        agents.forEach((agent, idx) => {
+        const activeAgents = agents.filter(a => !(isMobile && a.desktopOnly));
+
+        activeAgents.forEach((agent, idx) => {
           if (inFooter) {
             const cx = anchorRect.left + anchorRect.width / 2;
             const cy = anchorRect.top + anchorRect.height / 2;
-            const a = time * 0.0018 + agent.angle;
-            agent.tx = cx + Math.cos(a) * (anchorRect.width * 0.55 + 50);
-            agent.ty = cy + Math.sin(a) * 68;
+            const radiusX = isMobile ? anchorRect.width * 0.48 + 20 : anchorRect.width * 0.52 + 50;
+            const radiusY = isMobile ? 44 : 64;
+            const angle = time * 0.0014 + (idx / activeAgents.length) * Math.PI * 2;
+            agent.tx = cx + Math.cos(angle) * radiusX;
+            agent.ty = cy + Math.sin(angle) * radiusY;
           } else if (visibleFrames.length > 0) {
-            const targetFrame = visibleFrames[idx % visibleFrames.length];
-            const r = targetFrame.getBoundingClientRect();
-            const corner = idx % 4;
-            agent.tx = corner === 1 || corner === 3 ? r.right : r.left;
-            agent.ty = corner === 2 || corner === 3 ? r.bottom : r.top;
+            if (!agent.targetEl || time > agent.dwellUntil || !visibleFrames.includes(agent.targetEl)) {
+              if (visibleFrames.length === 1) {
+                agent.targetEl = visibleFrames[0];
+                agent.offsetType = (idx % 2 === 0) ? 0 : 3;
+              } else {
+                agent.targetEl = visibleFrames[idx % visibleFrames.length];
+                agent.offsetType = (agent.offsetType + 1) % 4;
+              }
+              agent.dwellUntil = time + 3200 + (idx * 700);
+
+              const roleSpan = agent.el.querySelector('.cursor-role');
+              if (roleSpan && agent.cfg.roles) {
+                const nextRole = agent.cfg.roles[Math.floor(Math.random() * agent.cfg.roles.length)];
+                roleSpan.textContent = nextRole;
+              }
+            }
+
+            const targetPos = getFrameTarget(agent, agent.targetEl, time);
+            agent.tx = targetPos.x;
+            agent.ty = targetPos.y;
           } else {
-            agent.tx = vw * 0.5 + Math.cos(time * 0.001 + idx) * 200;
-            agent.ty = vh * 0.4 + Math.sin(time * 0.0012 + idx) * 120;
+            agent.tx = vw * 0.5 + Math.cos(time * 0.0008 + agent.phase) * (vw * 0.28);
+            agent.ty = vh * 0.45 + Math.sin(time * 0.001 + agent.phase) * (vh * 0.18);
+          }
+
+          for (let j = idx + 1; j < activeAgents.length; j++) {
+            const other = activeAgents[j];
+            const dx = agent.tx - other.tx;
+            const dy = agent.ty - other.ty;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 85 && dist > 0) {
+              const push = (85 - dist) * 0.35;
+              agent.tx += (dx / dist) * push;
+              agent.ty += (dy / dist) * push;
+            }
+          }
+
+          const rightThreshold = vw - (isMobile ? 125 : 155);
+          agent.tx = Math.max(14, Math.min(agent.tx, vw - (isMobile ? 24 : 32)));
+          agent.ty = Math.max(76, Math.min(agent.ty, vh - 60));
+
+          const shouldFlip = agent.x > rightThreshold;
+          if (shouldFlip !== agent.isFlipped) {
+            agent.isFlipped = shouldFlip;
+            if (shouldFlip) {
+              agent.el.classList.add('flipped');
+            } else {
+              agent.el.classList.remove('flipped');
+            }
           }
 
           agent.x += (agent.tx - agent.x) * agent.speed;
           agent.y += (agent.ty - agent.y) * agent.speed;
-          agent.el.style.transform = `translate3d(${agent.x.toFixed(1)}px, ${agent.y.toFixed(1)}px, 0)`;
+
+          const baseScale = isMobile ? 0.85 : 1;
+          agent.el.style.transform = `translate3d(${agent.x.toFixed(1)}px, ${agent.y.toFixed(1)}px, 0) scale(${baseScale})`;
         });
 
         requestAnimationFrame(animate);
@@ -668,4 +901,5 @@
     })();
   </script>
 </body>
+
 </html>
