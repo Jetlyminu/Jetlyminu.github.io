@@ -227,48 +227,50 @@
         class="absolute w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] md:w-[520px] md:h-[520px] rounded-full bg-[#FF2A2A]/20 blur-[100px] md:blur-[120px] pointer-events-none">
       </div>
 
-      <!-- Desktop Backdrop Title (Hidden on mobile) -->
-      <h1
-        class="hidden md:block font-display text-[15.5rem] text-[#FF2A2A] select-none text-center tracking-tight z-0 leading-[0.84]">
-        JETLY<br />MINU
-      </h1>
+      <div class="relative w-full flex flex-col items-center justify-center">
+        <!-- Desktop Backdrop Title (Hidden on mobile) -->
+        <h1
+          class="hidden md:block font-display text-[15.5rem] text-[#FF2A2A] select-none text-center tracking-tight z-0 leading-[0.84]">
+          JETLY<br />MINU
+        </h1>
 
-      <!-- Hero Portrait Card -->
-      <div class="relative z-10 mt-4 md:-mt-[19rem] w-64 sm:w-72 md:w-80">
-        <div class="agent-reveal p-1 bg-[#0A0A0A]/60 backdrop-blur-sm" data-frame="HERO_PORTRAIT_01">
-          <span class="frame-tag">Frame 01 • 320×420</span>
-          <span class="handle tl"></span><span class="handle tr"></span>
-          <span class="handle bl"></span><span class="handle br"></span>
-          <div class="agent-content overflow-hidden relative">
-            <img src="jetly_minu.jpeg" alt="Jetly Minu"
-              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.jpeg PATH</text></svg>';"
-              class="w-full h-[360px] md:h-[410px] object-cover object-top portrait-blend" />
-            <!-- Mobile: Name ON THE BOTTOM of the photo, ON TOP OF THE PHOTO (not under it) -->
-            <div
-              class="md:hidden absolute bottom-0 left-0 right-0 z-20 pb-3 pt-10 px-3 text-center bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent pointer-events-none">
-              <h1
-                class="font-display text-4xl sm:text-5xl text-[#FF2A2A] tracking-tight leading-none drop-shadow-[0_2px_12px_rgba(255,42,42,0.4)]">
-                JETLY MINU
-              </h1>
-              <div class="font-mono-tech text-[9px] text-neutral-300 tracking-widest mt-1 uppercase">
-                CEO &amp; Founder, ITPC
+        <!-- Hero Portrait Card -->
+        <div class="relative z-10 mt-4 md:mt-0 md:absolute md:top-0 w-64 sm:w-72 md:w-80">
+          <div class="agent-reveal p-1 bg-[#0A0A0A]/60 backdrop-blur-sm" data-frame="HERO_PORTRAIT_01">
+            <span class="frame-tag">Frame 01 • 320×420</span>
+            <span class="handle tl"></span><span class="handle tr"></span>
+            <span class="handle bl"></span><span class="handle br"></span>
+            <div class="agent-content overflow-hidden relative">
+              <img src="jetly_minu.jpeg" alt="Jetly Minu"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.jpeg PATH</text></svg>';"
+                class="w-full h-[360px] md:h-[410px] object-cover object-top portrait-blend" />
+              <!-- Mobile: Name ON THE BOTTOM of the photo, ON TOP OF THE PHOTO (not under it) -->
+              <div
+                class="md:hidden absolute bottom-0 left-0 right-0 z-20 pb-3 pt-10 px-3 text-center bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent pointer-events-none">
+                <h1
+                  class="font-display text-4xl sm:text-5xl text-[#FF2A2A] tracking-tight leading-none drop-shadow-[0_2px_12px_rgba(255,42,42,0.4)]">
+                  JETLY MINU
+                </h1>
+                <div class="font-mono-tech text-[9px] text-neutral-300 tracking-widest mt-1 uppercase">
+                  CEO &amp; Founder, ITPC
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="relative z-20 w-full mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-        <div class="md:col-span-5 agent-reveal p-5 bg-[#121212]/90" data-frame="BIO_SUMMARY">
+      <div class="relative z-20 w-full mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
+        <div class="lg:col-span-5 agent-reveal p-5 sm:p-6 bg-[#121212]/90 h-full" data-frame="BIO_SUMMARY">
           <span class="handle tl"></span><span class="handle tr"></span>
           <span class="handle bl"></span><span class="handle br"></span>
-          <div class="agent-content">
-            <p class="text-sm text-neutral-300 leading-relaxed">
+          <div class="agent-content h-full flex flex-col justify-between gap-4">
+            <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
               Electronics &amp; Communication Engineer specializing in <span class="text-white font-semibold">Embedded
                 C, Python, FPGA/Verilog, and Avionics Component Testing</span>. Bridging hardware reliability with
               scalable IoT systems.
             </p>
-            <div class="mt-4 flex flex-wrap gap-3 font-mono-tech text-xs">
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3 font-mono-tech text-xs">
               <a href="mailto:jetlyminu@gmail.com" class="text-[#FF2A2A] hover:underline">jetlyminu@gmail.com ↗</a>
               <span class="text-neutral-600">|</span>
               <a href="https://linkedin.com/in/jetlyminu" target="_blank"
@@ -280,7 +282,7 @@
           </div>
         </div>
 
-        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_ISRO">
             <span class="handle tl"></span><span class="handle tr"></span>
             <span class="handle bl"></span><span class="handle br"></span>
