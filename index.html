@@ -693,7 +693,7 @@
       <h2 class="font-display text-6xl md:text-8xl text-white mb-6">
         LET'S BUILD SOMETHING BOLD.
       </h2>
-      <p class="text-neutral-400 text-sm md:text-base max-w-xl mx-auto mb-8">
+      <p class="text-neutral-400 text-sm md:text-base max-w-xl mx-auto mb-12">
         Available for embedded systems engineering, avionics &amp; hardware testing roles, PCB/IoT consulting, and
         technical workshops.
       </p>
@@ -882,11 +882,94 @@
         return { x: tx + driftX, y: ty + driftY };
       }
 
+      function getSlotCoords(frame, offsetType) {
+        const r = frame.getBoundingClientRect();
+        const tipOffsetX = 3;
+        const tipOffsetY = 1.5;
+        switch (offsetType) {
+          case 0: return { x: r.left - tipOffsetX, y: r.top - tipOffsetY };
+          case 1: return { x: r.right - tipOffsetX, y: r.top - tipOffsetY };
+          case 2: return { x: r.left - tipOffsetX, y: r.bottom - tipOffsetY };
+          case 3: return { x: r.right - tipOffsetX, y: r.bottom - tipOffsetY };
+          default: return { x: r.left - tipOffsetX, y: r.top - tipOffsetY };
+        }
+      }
+
+      function isSlotOccupied(frame, offsetType, agent, activeAgents) {
+        const pos = getSlotCoords(frame, offsetType);
+        const isRightCorner = (offsetType === 1 || offsetType === 3);
+
+        for (let i = 0; i < activeAgents.length; i++) {
+          const other = activeAgents[i];
+          if (other === agent || !other.targetEl || other.hiddenByOverlap) continue;
+
+          // Strictly forbid two cursors on the exact same corner of the same frame
+          if (other.targetEl === frame && other.offsetType === offsetType) return true;
+
+          const otherPos = getSlotCoords(other.targetEl, other.offsetType);
+          const dx = Math.abs(pos.x - otherPos.x);
+          const dy = Math.abs(pos.y - otherPos.y);
+          const otherIsRight = (other.offsetType === 1 || other.offsetType === 3);
+
+          // Same horizontal edge (both top or both bottom)
+          if (dy < 36) {
+            // If badges extend toward each other or same direction, require wider spacing
+            const minGapX = (isRightCorner === otherIsRight) ? 120 : (isRightCorner ? 40 : 145);
+            if (dx < minGapX) return true;
+          }
+        }
+        return false;
+      }
+
+      function assignUniqueSlot(agent, visibleFrames, activeAgents, idx, time) {
+        // Build all (frame, offsetType) candidates, rotated by idx for even spread
+        const candidates = [];
+        for (let f = 0; f < visibleFrames.length; f++) {
+          const frame = visibleFrames[(idx + f) % visibleFrames.length];
+          for (let c = 0; c < 4; c++) {
+            const offsetType = (agent.offsetType + 1 + c + f) % 4;
+            candidates.push({ frame, offsetType });
+          }
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const { frame, offsetType } = candidates[i];
+          if (!isSlotOccupied(frame, offsetType, agent, activeAgents)) {
+            agent.targetEl = frame;
+            agent.offsetType = offsetType;
+            agent.hiddenByOverlap = false;
+            agent.dwellUntil = time + 3200 + (idx * 650);
+
+            const roleSpan = agent.el.querySelector('.cursor-role');
+            if (roleSpan && agent.cfg.roles) {
+              const nextRole = agent.cfg.roles[Math.floor(Math.random() * agent.cfg.roles.length)];
+              roleSpan.textContent = nextRole;
+            }
+            return true;
+          }
+        }
+
+        // No non-overlapping unique edge slot available right now
+        agent.targetEl = null;
+        agent.hiddenByOverlap = true;
+        agent.dwellUntil = time + 1200;
+        return false;
+      }
+
       frames.forEach((frame) => {
         frame.addEventListener('mouseenter', () => {
           if (agents.length > 0) {
-            agents[0].targetEl = frame;
-            agents[0].dwellUntil = performance.now() + 3500;
+            const isMobile = window.innerWidth < 768;
+            const activeAgents = agents.filter(a => !(isMobile && a.desktopOnly));
+            for (let c = 0; c < 4; c++) {
+              if (!isSlotOccupied(frame, c, agents[0], activeAgents)) {
+                agents[0].targetEl = frame;
+                agents[0].offsetType = c;
+                agents[0].hiddenByOverlap = false;
+                agents[0].dwellUntil = performance.now() + 3500;
+                break;
+              }
+            }
           }
         });
       });
@@ -907,57 +990,47 @@
         const activeAgents = agents.filter(a => !(isMobile && a.desktopOnly));
 
         activeAgents.forEach((agent, idx) => {
+          let orbitLeftHalf = false;
           if (inFooter) {
+            agent.hiddenByOverlap = false;
             const cx = anchorRect.left + anchorRect.width / 2;
             const cy = anchorRect.top + anchorRect.height / 2;
-            const radiusX = isMobile ? anchorRect.width * 0.48 + 20 : anchorRect.width * 0.52 + 50;
-            const radiusY = isMobile ? 44 : 64;
-            const angle = time * 0.0014 + (idx / activeAgents.length) * Math.PI * 2;
+            const radiusX = isMobile
+              ? Math.min(vw * 0.36, anchorRect.width * 0.5 + 20)
+              : Math.min(vw * 0.40, anchorRect.width * 0.5 + 56);
+            const radiusY = isMobile
+              ? anchorRect.height * 0.5 + 26
+              : anchorRect.height * 0.5 + 38;
+            const angle = time * 0.0011 + (idx / activeAgents.length) * Math.PI * 2;
             agent.tx = cx + Math.cos(angle) * radiusX;
             agent.ty = cy + Math.sin(angle) * radiusY;
+            orbitLeftHalf = Math.cos(angle) < 0;
           } else if (visibleFrames.length > 0) {
             if (!agent.targetEl || time > agent.dwellUntil || !visibleFrames.includes(agent.targetEl)) {
-              if (visibleFrames.length === 1) {
-                agent.targetEl = visibleFrames[0];
-                agent.offsetType = (idx % 2 === 0) ? 0 : 3;
-              } else {
-                agent.targetEl = visibleFrames[idx % visibleFrames.length];
-                agent.offsetType = (agent.offsetType + 1) % 4;
-              }
-              agent.dwellUntil = time + 3200 + (idx * 700);
-
-              const roleSpan = agent.el.querySelector('.cursor-role');
-              if (roleSpan && agent.cfg.roles) {
-                const nextRole = agent.cfg.roles[Math.floor(Math.random() * agent.cfg.roles.length)];
-                roleSpan.textContent = nextRole;
-              }
+              assignUniqueSlot(agent, visibleFrames, activeAgents, idx, time);
             }
 
-            const targetPos = getFrameTarget(agent, agent.targetEl, time);
-            agent.tx = targetPos.x;
-            agent.ty = targetPos.y;
+            if (agent.targetEl) {
+              const targetPos = getFrameTarget(agent, agent.targetEl, time);
+              agent.tx = targetPos.x;
+              agent.ty = targetPos.y;
+            }
           } else {
+            agent.hiddenByOverlap = false;
             agent.tx = vw * 0.5 + Math.cos(time * 0.0008 + agent.phase) * (vw * 0.28);
             agent.ty = vh * 0.45 + Math.sin(time * 0.001 + agent.phase) * (vh * 0.18);
           }
 
-          for (let j = idx + 1; j < activeAgents.length; j++) {
-            const other = activeAgents[j];
-            const dx = agent.tx - other.tx;
-            const dy = agent.ty - other.ty;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 85 && dist > 0) {
-              const push = (85 - dist) * 0.35;
-              agent.tx += (dx / dist) * push;
-              agent.ty += (dy / dist) * push;
-            }
-          }
+          agent.el.style.opacity = agent.hiddenByOverlap ? '0' : '1';
 
           const rightThreshold = vw - (isMobile ? 125 : 155);
           agent.tx = Math.max(14, Math.min(agent.tx, vw - (isMobile ? 24 : 32)));
           agent.ty = Math.max(76, Math.min(agent.ty, vh - 60));
 
-          const shouldFlip = agent.x > rightThreshold;
+          const isRightCorner = !inFooter && visibleFrames.length > 0 && (agent.offsetType === 1 || agent.offsetType === 3);
+          const shouldFlip = inFooter
+            ? (orbitLeftHalf && agent.x > (isMobile ? 110 : 140)) || (agent.x > rightThreshold)
+            : (agent.x > rightThreshold) || (isRightCorner && agent.x > (isMobile ? 120 : 150));
           if (shouldFlip !== agent.isFlipped) {
             agent.isFlipped = shouldFlip;
             if (shouldFlip) {
@@ -967,8 +1040,9 @@
             }
           }
 
-          agent.x += (agent.tx - agent.x) * agent.speed;
-          agent.y += (agent.ty - agent.y) * agent.speed;
+          const stepSpeed = inFooter ? 0.08 : agent.speed;
+          agent.x += (agent.tx - agent.x) * stepSpeed;
+          agent.y += (agent.ty - agent.y) * stepSpeed;
 
           const baseScale = isMobile ? 0.85 : 1;
           agent.el.style.transform = `translate3d(${agent.x.toFixed(1)}px, ${agent.y.toFixed(1)}px, 0) scale(${baseScale})`;
