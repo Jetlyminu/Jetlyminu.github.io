@@ -390,6 +390,9 @@
               <a href="https://github.com/Jetlyminu" target="_blank" class="text-neutral-300 hover:text-white">GitHub
                 ↗</a>
               <span class="text-neutral-600">|</span>
+              <button type="button" data-open-resume
+                class="text-neutral-300 hover:text-white transition cursor-pointer">View Resume ↗</button>
+              <span class="text-neutral-600">|</span>
               <a href="./Resume.pdf" download="Jetly_Minu_Resume.pdf"
                 class="text-neutral-300 hover:text-[#FF2A2A] transition">Resume ↓</a>
             </div>
@@ -398,12 +401,6 @@
 
         <!-- Larger Borderless 3D Coverflow Carousel -->
         <div class="lg:col-span-7 w-full flex flex-col justify-center gap-3 py-2">
-          <div class="flex items-center justify-between font-mono-tech text-[10px] text-neutral-400 px-2">
-            <span class="text-[#FF2A2A] tracking-widest">HIGHLIGHTS // DEPTH STACK</span>
-            <span id="coverflow-caption" class="text-neutral-300 truncate max-w-[65%] text-right">
-              01 / 06 — VSSC AVIONICS QDAC TRAINEE
-            </span>
-          </div>
 
           <div id="coverflow-stage" class="coverflow-stage" aria-label="Highlights Coverflow Carousel">
             <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
@@ -623,10 +620,16 @@
     <div class="font-mono-tech text-xs text-[#FF2A2A] mb-2">03 // TRACK RECORD</div>
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
       <h2 class="font-display text-5xl md:text-7xl text-white">EXPERIENCE &amp; CREDENTIALS</h2>
-      <a href="./Resume.pdf" download="Jetly_Minu_Resume.pdf"
-        class="self-start sm:self-auto px-5 py-2.5 rounded-full border border-white/20 hover:border-[#FF2A2A] hover:text-[#FF2A2A] text-white font-mono-tech text-xs tracking-widest transition whitespace-nowrap">
-        DOWNLOAD RESUME ↓
-      </a>
+      <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+        <button type="button" data-open-resume
+          class="px-5 py-2.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition whitespace-nowrap cursor-pointer">
+          VIEW RESUME
+        </button>
+        <a href="./Resume.pdf" download="Jetly_Minu_Resume.pdf"
+          class="px-5 py-2.5 rounded-full border border-white/20 hover:border-[#FF2A2A] hover:text-[#FF2A2A] text-white font-mono-tech text-xs tracking-widest transition whitespace-nowrap">
+          DOWNLOAD PDF ↓
+        </a>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -836,6 +839,10 @@
           class="px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-mono-tech text-xs tracking-widest transition">
           +91 8943206090
         </a>
+        <button type="button" data-open-resume
+          class="px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-mono-tech text-xs tracking-widest transition cursor-pointer">
+          VIEW RESUME
+        </button>
         <a href="./Resume.pdf" download="Jetly_Minu_Resume.pdf"
           class="px-7 py-4 rounded-full border border-white/20 hover:border-[#FF2A2A] hover:text-[#FF2A2A] text-white font-mono-tech text-xs tracking-widest transition">
           RESUME ↓
@@ -867,6 +874,251 @@
       X-RAY
     </button>
   </div>
+
+  <!-- CUSTOM THEMED RESUME MODAL -->
+  <div id="resume-modal"
+    class="fixed inset-0 z-[10000] hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div
+      class="relative w-full max-w-4xl max-h-[88vh] bg-[#0B0B0B] border border-white/15 shadow-2xl flex flex-col">
+      <span class="handle tl !bg-[#FF2A2A]"></span><span class="handle tr !bg-[#FF2A2A]"></span>
+      <span class="handle bl !bg-[#FF2A2A]"></span><span class="handle br !bg-[#FF2A2A]"></span>
+
+      <!-- Modal Header -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#121212]/90 shrink-0">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-widest text-[#FF2A2A] uppercase">
+            RESUME_VIEW // JETLY_MINU.PDF
+          </div>
+          <h2 id="resume-modal-title" class="font-display text-3xl sm:text-4xl text-white leading-none mt-1">
+            JETLY MINU
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./Resume.pdf" download="Jetly_Minu_Resume.pdf"
+            class="px-4 py-2 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
+            DOWNLOAD PDF ↓
+          </a>
+          <button id="btn-close-resume" type="button"
+            class="px-3.5 py-2 rounded-full border border-white/20 hover:border-white text-neutral-300 hover:text-white font-mono-tech text-[11px] tracking-wider transition cursor-pointer">
+            CLOSE [ESC]
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="overflow-y-auto px-5 sm:px-8 py-6 space-y-8 text-sm text-neutral-300">
+        <!-- Contact Strip -->
+        <div
+          class="flex flex-wrap items-center gap-x-4 gap-y-2 pb-4 border-b border-white/10 font-mono-tech text-xs text-neutral-400">
+          <a href="mailto:jetlyminu@gmail.com" class="text-[#FF2A2A] hover:underline">jetlyminu@gmail.com</a>
+          <span class="text-neutral-700">|</span>
+          <a href="tel:+918943206090" class="hover:text-white transition">+91 8943206090</a>
+          <span class="text-neutral-700">|</span>
+          <a href="https://linkedin.com/in/jetlyminu" target="_blank" class="hover:text-white transition">linkedin.com/in/jetlyminu ↗</a>
+          <span class="text-neutral-700">|</span>
+          <a href="https://github.com/Jetlyminu" target="_blank" class="hover:text-white transition">github.com/Jetlyminu ↗</a>
+          <span class="text-neutral-700">|</span>
+          <span>Kerala, India</span>
+        </div>
+
+        <!-- 01. Professional Summary -->
+        <section>
+          <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-2">01 // PROFESSIONAL SUMMARY</div>
+          <p class="leading-relaxed text-neutral-300">
+            Electronics and Communication Engineer with experience in <span class="text-white font-semibold">Python development, embedded systems, and IoT solutions</span>. Skilled in designing and deploying hardware–software integrated systems through academic, freelance, and industry projects. Strong foundation in Python, Embedded C, PCB design, and sensor-based systems, with proven ability to collaborate effectively and deliver reliable, scalable solutions.
+          </p>
+        </section>
+
+        <!-- 02. Skills Summary -->
+        <section>
+          <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-3">02 // SKILLS SUMMARY</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 bg-[#121212] border border-white/10">
+              <div class="font-mono-tech text-[10px] text-white uppercase tracking-wider mb-2">Programming Languages</div>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                Python, C, C++, Embedded C, VHDL, Verilog, HTML, CSS
+              </p>
+            </div>
+            <div class="p-4 bg-[#121212] border border-white/10">
+              <div class="font-mono-tech text-[10px] text-white uppercase tracking-wider mb-2">Embedded Systems &amp; IoT</div>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                Arduino, ESP32/ESP8266, STM32, Raspberry Pi, FPGA, Microcontrollers, UART, I2C, SPI, Firmware Development, PCB Design, Sensors, IoT Systems
+              </p>
+            </div>
+            <div class="p-4 bg-[#121212] border border-white/10">
+              <div class="font-mono-tech text-[10px] text-white uppercase tracking-wider mb-2">Tools &amp; Software</div>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                Arduino IDE, MATLAB, Proteus, LTspice, Visual Studio, Blynk, QuestaSim
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. Experience -->
+        <section>
+          <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-3">03 // EXPERIENCE</div>
+          <div class="space-y-4">
+            <div class="p-4 sm:p-5 bg-[#121212] border border-white/10">
+              <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-[11px] text-[#FF2A2A]">
+                <span>JAN 2026 — PRESENT</span>
+                <span>VIKRAM SARABHAI SPACE CENTRE (ISRO)</span>
+              </div>
+              <h3 class="font-display text-2xl text-white mt-1">Apprenticeship Trainee — Quality Division Avionics Components (QDAC)</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-400 list-disc list-inside leading-relaxed">
+                <li>Assisted in the screening of electronic devices including Operational Amplifiers, Current Drivers, Microcontrollers, and various Digital and Linear Devices for PSLV, GSLV, Mk III, Gaganyaan, and other Launch Vehicle Programs.</li>
+                <li>Involved in the development of test setups, testing, and analysis of results for Linear and Digital electronic devices.</li>
+                <li>Prepared test and qualification reports for the induction of industrial electronic devices in launch vehicles.</li>
+                <li>Gained hands-on experience with Linear Test System, SZ System, and general-purpose test and measurement equipment for electronic device evaluation.</li>
+                <li>Performed circuit tracing and debugging using Digital Multimeters (DMMs), Digital Storage Oscilloscopes (DSOs), and other electronic test and measurement equipment.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-[#121212] border border-white/10">
+              <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-[11px] text-[#FF2A2A]">
+                <span>FEB 2023 — PRESENT</span>
+                <span>CONSULTANCY &amp; WORKSHOPS</span>
+              </div>
+              <h3 class="font-display text-2xl text-white mt-1">Freelance Embedded Systems, IoT Project Consultant and Workshop Facilitator</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-400 list-disc list-inside leading-relaxed">
+                <li>Designed college-level Embedded Systems and IoT projects using Arduino Uno, Nano, Leonardo, Mega, ESP32, and ESP8266, applying problem-solving and analytical skills.</li>
+                <li>Developed sensor interfacing, motor control, wireless communication, and IoT modules, with experience in embedded programming, system design, testing, and debugging.</li>
+                <li>Guided 15+ students in project planning, coding, hardware interfacing, testing, debugging, and documentation, fostering teamwork and leadership.</li>
+                <li>Conducted hands-on Embedded Systems and IoT workshops covering Arduino, ESP development, hardware interfacing, embedded programming, and live demonstrations.</li>
+                <li>Mentored Team Follicle Fusion on a Smart Hair Comb for MYOSA 3.0 (Singapore), supporting system design, sensor integration, embedded programming, and international collaboration.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-[#121212] border border-white/10">
+              <div class="flex flex-wrap justify-between gap-2 font-mono-tech text-[11px] text-[#FF2A2A]">
+                <span>JAN 2024 — MAR 2025</span>
+                <span>COLLEGE OF ENGINEERING ATTINGAL</span>
+              </div>
+              <h3 class="font-display text-2xl text-white mt-1">Chairman – IEEE Computer Society, College of Engineering Attingal</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-400 list-disc list-inside leading-relaxed">
+                <li>Led CEAL IEEE activities, coordinating workshops, hands-on sessions, and technical competitions, demonstrating leadership and organizational skills.</li>
+                <li>Managed student events and knowledge-sharing programs, promoting teamwork, communication, and strategic planning.</li>
+                <li>Launched student engagement programs, boosting workshop participation by 30%.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. Projects -->
+        <section>
+          <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-3">04 // PROJECTS</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 bg-[#121212] border border-white/10">
+              <div class="font-mono-tech text-[10px] text-[#FF2A2A]">MAR 2025</div>
+              <h3 class="font-display text-xl text-white mt-1">Wireless Electric Vehicle Charging System (WEvCS) with Bluetooth-Controlled RC Car</h3>
+              <ul class="mt-2 space-y-1 text-xs text-neutral-400 list-disc list-inside leading-relaxed">
+                <li>Designed a wireless EV charging system using inductive power transfer for contactless battery charging.</li>
+                <li>Developed a Bluetooth-controlled RC car using Arduino Uno R3 and HC-05 for wireless navigation of DC BO motors via L298N/L293D motor driver.</li>
+                <li>Integrated wireless power transmitter and receiver modules and programmed functionality in Embedded C using Arduino IDE.</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#121212] border border-white/10">
+              <div class="font-mono-tech text-[10px] text-[#FF2A2A]">SEP 2024</div>
+              <h3 class="font-display text-xl text-white mt-1">Food Serving Robot using Line Follower Robot (LFR) Method</h3>
+              <ul class="mt-2 space-y-1 text-xs text-neutral-400 list-disc list-inside leading-relaxed">
+                <li>Developed an autonomous food-serving robot using Arduino, IR sensors, DC motors, and motor driver modules.</li>
+                <li>Implemented line-following and sensor-based navigation algorithms for accurate path tracking and motor control.</li>
+                <li>Demonstrated applicability in indoor service automation for hotels, hospitals, and restaurants.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 & 06. Education & Industrial Training -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section class="p-4 bg-[#121212] border border-white/10">
+            <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-3">05 // EDUCATION</div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between gap-2 text-white font-semibold">
+                  <span>B.Tech – Electronics and Communication Engineering</span>
+                  <span class="font-mono-tech text-[#FF2A2A] shrink-0">2022–2025</span>
+                </div>
+                <div class="text-neutral-400">College of Engineering Attingal, Thiruvananthapuram</div>
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <div class="flex justify-between gap-2 text-white font-semibold">
+                  <span>B.Tech Minor – Computer Science Engineering (ML)</span>
+                  <span class="font-mono-tech text-[#FF2A2A] shrink-0">2022–2025</span>
+                </div>
+                <div class="text-neutral-400">College of Engineering Attingal, Thiruvananthapuram</div>
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <div class="flex justify-between gap-2 text-white font-semibold">
+                  <span>Diploma – Electronics and Communication Engineering</span>
+                  <span class="font-mono-tech text-[#FF2A2A] shrink-0">2019–2022</span>
+                </div>
+                <div class="text-neutral-400">MGM Polytechnic College, Kilimanoor, Thiruvananthapuram</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="p-4 bg-[#121212] border border-white/10">
+            <div class="font-mono-tech text-[11px] text-[#FF2A2A] tracking-widest mb-3">06 // INDUSTRIAL TRAINING</div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="text-white font-semibold">Telecom Technologies — BSNL, Thiruvananthapuram</div>
+                <div class="font-mono-tech text-[10px] text-[#FF2A2A] mb-1">5-DAY TRAINING</div>
+                <p class="text-neutral-400 leading-relaxed">
+                  Gained exposure to telecom infrastructure, communication networks, and core telecommunication systems.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <div class="text-white font-semibold">Embedded Programming and IoT — Arun Systems (QubyTech), Tirunelveli</div>
+                <div class="font-mono-tech text-[10px] text-[#FF2A2A] mb-1">15-DAY TRAINING</div>
+                <p class="text-neutral-400 leading-relaxed">
+                  Hands-on training in embedded programming, IoT system design, sensor interfacing, and microcontroller-based applications.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME MODAL CONTROLLER -->
+  <script>
+    (function () {
+      const modal = document.getElementById('resume-modal');
+      const closeBtn = document.getElementById('btn-close-resume');
+      if (!modal) return;
+
+      function openResume() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeResume() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-resume]').forEach((btn) => {
+        btn.addEventListener('click', openResume);
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeResume);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeResume();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeResume();
+        }
+      });
+    })();
+  </script>
 
   <!-- SPIRAL / VORTEX ECHO ENTRY ANIMATION ENGINE -->
   <script>
