@@ -65,6 +65,15 @@
       background: rgba(255, 42, 42, 0.04) !important;
     }
 
+    /* Borderless hero portrait frame */
+    .agent-reveal[data-frame="HERO_PORTRAIT_01"],
+    .agent-reveal[data-frame="HERO_PORTRAIT_01"].revealed,
+    body.xray-mode .agent-reveal[data-frame="HERO_PORTRAIT_01"] {
+      border: none !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+    }
+
     /* Corner Anchor Handles */
     .handle {
       position: absolute;
@@ -123,6 +132,53 @@
       color: rgba(255, 255, 255, 0.45);
       letter-spacing: 0.05em;
       pointer-events: none;
+    }
+
+    /* 3D Coverflow Depth Carousel */
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .coverflow-stage {
+        height: 300px;
+      }
+    }
+
+    .coverflow-card {
+      position: absolute;
+      width: 190px;
+      height: 205px;
+      border-radius: 16px;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.35s ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .coverflow-card {
+        width: 225px;
+        height: 235px;
+      }
+    }
+
+    .coverflow-card.is-active {
+      border-color: rgba(255, 42, 42, 0.7);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 42, 42, 0.18);
     }
 
     /* Infinite Marquee */
@@ -190,6 +246,9 @@
 
 <body class="canvas-grid selection:bg-[#FF2A2A] selection:text-white">
 
+  <!-- Full-Page Background Audio -->
+  <audio id="page-bgm" src="./song.mp3" loop preload="auto"></audio>
+
   <!-- Floating Pill Navbar -->
   <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl">
     <nav
@@ -236,12 +295,10 @@
 
         <!-- Hero Portrait Card -->
         <div class="relative z-10 mt-4 md:mt-0 md:absolute md:top-0 w-64 sm:w-72 md:w-80">
-          <div class="agent-reveal p-1 bg-[#0A0A0A]/60 backdrop-blur-sm" data-frame="HERO_PORTRAIT_01">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
+          <div class="agent-reveal" data-frame="HERO_PORTRAIT_01">
             <div class="agent-content overflow-hidden relative">
-              <img src="jetly_minu.jpeg" alt="Jetly Minu"
-                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.jpeg PATH</text></svg>';"
+              <img src="jetly_minu.png" alt="Jetly Minu"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%230A0A0A%22/><circle cx=%22200%22 cy=%22175%22 r=%2274%22 fill=%22%231c1c1c%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><path d=%22M75 490 C75 330 325 330 325 490 Z%22 fill=%22%23161616%22 stroke=%22%23FF2A2A%22 stroke-width=%222%22/><text x=%22200%22 y=%22455%22 fill=%22%23FF2A2A%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>CHECK jetly_minu.png PATH</text></svg>';"
                 class="w-full h-[360px] md:h-[410px] object-cover object-top portrait-blend" />
               <!-- Mobile: Name ON THE BOTTOM of the photo, ON TOP OF THE PHOTO (not under it) -->
               <div
@@ -259,11 +316,12 @@
         </div>
       </div>
 
-      <div class="relative z-20 w-full mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
-        <div class="lg:col-span-5 agent-reveal p-5 sm:p-6 bg-[#121212]/90 h-full" data-frame="BIO_SUMMARY">
+      <div class="relative z-20 w-full mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Intro Box on Left Side Aligned to Top -->
+        <div class="lg:col-span-5 self-start agent-reveal p-5 sm:p-6 bg-[#121212]/90" data-frame="BIO_SUMMARY">
           <span class="handle tl"></span><span class="handle tr"></span>
           <span class="handle bl"></span><span class="handle br"></span>
-          <div class="agent-content h-full flex flex-col justify-between gap-4">
+          <div class="agent-content flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="font-mono-tech text-[10px] tracking-widest text-[#FF2A2A] uppercase">
                 PROFILE // ECE • AVIONICS • EMBEDDED
@@ -291,78 +349,89 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_ISRO">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center">
+        <!-- Larger Borderless 3D Coverflow Carousel -->
+        <div class="lg:col-span-7 w-full flex flex-col justify-center gap-3 py-2">
+          <div class="flex items-center justify-between font-mono-tech text-[10px] text-neutral-400 px-2">
+            <span class="text-[#FF2A2A] tracking-widest">HIGHLIGHTS // DEPTH STACK</span>
+            <span id="coverflow-caption" class="text-neutral-300 truncate max-w-[65%] text-right">
+              01 / 06 — VSSC AVIONICS QDAC TRAINEE
+            </span>
+          </div>
+
+          <div id="coverflow-stage" class="coverflow-stage" aria-label="Highlights Coverflow Carousel">
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_ISRO" data-caption="01 / 06 — VSSC AVIONICS QDAC TRAINEE">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center">
                 <img src="./isro.png" alt="ISRO" class="max-h-full max-w-full w-auto object-contain">
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 VSSC AVIONICS QDAC TRAINEE
               </div>
             </div>
-          </div>
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_ITPC">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center">
+
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_ITPC" data-caption="02 / 06 — CEO & FOUNDER, ITPC">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center">
                 <img src="./itpc.png" alt="ITPC" class="max-h-full max-w-full w-auto object-contain">
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 CEO &amp; FOUNDER
               </div>
             </div>
-          </div>
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_02">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center font-display text-4xl md:text-5xl text-[#FF2A2A]">
+
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_02" data-caption="03 / 06 — 15+ ENGINEERS & TEAMS MENTORED">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center font-display text-5xl sm:text-6xl text-[#FF2A2A]">
                 15+
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 ENGINEERS &amp; TEAMS MENTORED
               </div>
             </div>
-          </div>
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_03">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center font-display text-4xl md:text-5xl text-white">
+
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_03" data-caption="04 / 06 — +30% IEEE WORKSHOP GROWTH">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center font-display text-5xl sm:text-6xl text-white">
                 +30%
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 IEEE WORKSHOP GROWTH
               </div>
             </div>
-          </div>
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_IEEE">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center">
+
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_IEEE" data-caption="05 / 06 — CHAIRMAN, IEEE CS (CEAL)">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center">
                 <img src="./ieee.png" alt="IEEE Student Branch CEAL" class="max-h-full max-w-full w-auto object-contain">
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 CHAIRMAN — IEEE CS (CEAL)
               </div>
             </div>
-          </div>
-          <div class="agent-reveal p-4 bg-[#121212]/80 h-full" data-frame="METRIC_IEDC">
-            <span class="handle tl"></span><span class="handle tr"></span>
-            <span class="handle bl"></span><span class="handle br"></span>
-            <div class="agent-content h-full flex flex-col items-center justify-between text-center">
-              <div class="h-14 sm:h-16 w-full flex items-center justify-center">
+
+            <div class="coverflow-card agent-reveal p-5 bg-[#181818]/95 flex flex-col items-center justify-between text-center"
+              data-frame="METRIC_IEDC" data-caption="06 / 06 — JNR RESEARCH LEAD, ALCHEMY IEDC">
+              <div class="h-16 sm:h-20 w-full flex items-center justify-center">
                 <img src="./iedc.png" alt="Alchemy IEDC CEAL" class="max-h-full max-w-full w-auto object-contain">
               </div>
-              <div class="font-mono-tech text-[10px] text-neutral-400 mt-3 min-h-[2rem] flex items-center justify-center leading-tight">
+              <div class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-300 mt-2 leading-tight">
                 JNR RESEARCH LEAD
               </div>
             </div>
+          </div>
+
+          <div class="flex items-center justify-between px-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button type="button" id="coverflow-prev" aria-label="Previous card"
+                class="w-8 h-8 rounded-full border border-white/15 bg-[#0A0A0A]/80 hover:border-[#FF2A2A] hover:text-[#FF2A2A] text-neutral-300 font-mono-tech text-xs flex items-center justify-center transition cursor-pointer">
+                ‹
+              </button>
+              <button type="button" id="coverflow-next" aria-label="Next card"
+                class="w-8 h-8 rounded-full border border-white/15 bg-[#0A0A0A]/80 hover:border-[#FF2A2A] hover:text-[#FF2A2A] text-neutral-300 font-mono-tech text-xs flex items-center justify-center transition cursor-pointer">
+                ›
+              </button>
+            </div>
+            <div id="coverflow-dots" class="flex items-center gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -509,7 +578,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div class="lg:col-span-7 space-y-6">
-        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_ISRO">
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_ITPC">
           <span class="handle tl"></span><span class="handle tr"></span>
           <span class="handle bl"></span><span class="handle br"></span>
           <div class="agent-content">
@@ -578,7 +647,7 @@
           </div>
         </div>
 
-        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_IEEE">
+        <div class="agent-reveal p-6 bg-[#121212]" data-frame="EXP_IEDC">
           <span class="handle tl"></span><span class="handle tr"></span>
           <span class="handle bl"></span><span class="handle br"></span>
           <div class="agent-content">
@@ -724,19 +793,224 @@
   <!-- FLOATING AGENT CONTROL DOCK -->
   <div
     class="fixed bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0 z-50 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-full bg-[#121212]/90 backdrop-blur-md border border-white/15 shadow-2xl font-mono-tech text-[10px] sm:text-[11px]">
-    <button id="btn-replay"
+    <button id="btn-music" type="button" aria-pressed="false"
+      class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer">
+      ♪ MUSIC: OFF
+    </button>
+    <button id="btn-replay" type="button"
       class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#FF2A2A] text-white transition cursor-pointer">
       ↻ REPLAY
     </button>
-    <button id="btn-swarm"
+    <button id="btn-swarm" type="button"
       class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-emerald-400 transition cursor-pointer">
       SWARM: ON
     </button>
-    <button id="btn-xray"
+    <button id="btn-xray" type="button"
       class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer">
       X-RAY
     </button>
   </div>
+
+  <!-- FULL-PAGE BACKGROUND MUSIC CONTROLLER -->
+  <script>
+    (function () {
+      const audio = document.getElementById('page-bgm');
+      const toggleBtn = document.getElementById('btn-music');
+      if (!audio || !toggleBtn) return;
+
+      audio.volume = 0.25;
+      let musicEnabled = true;
+
+      function syncButton() {
+        const playing = musicEnabled && !audio.paused;
+        toggleBtn.setAttribute('aria-pressed', String(playing));
+        toggleBtn.textContent = playing ? '♪ MUSIC: ON' : '♪ MUSIC: OFF';
+        toggleBtn.classList.toggle('text-emerald-400', playing);
+        toggleBtn.classList.toggle('text-neutral-300', !playing);
+      }
+
+      async function setMusicState(enable) {
+        musicEnabled = enable;
+        if (musicEnabled) {
+          try {
+            await audio.play();
+          } catch (err) {
+            musicEnabled = false;
+          }
+        } else {
+          audio.pause();
+        }
+        syncButton();
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        setMusicState(!musicEnabled);
+      });
+
+      audio.addEventListener('play', syncButton);
+      audio.addEventListener('pause', syncButton);
+
+      // Attempt autoplay on load; if blocked by browser policy, start on first user interaction
+      setMusicState(true);
+
+      function unlockOnce() {
+        if (musicEnabled && audio.paused) {
+          setMusicState(true);
+        }
+        window.removeEventListener('pointerdown', unlockOnce);
+        window.removeEventListener('keydown', unlockOnce);
+      }
+
+      window.addEventListener('pointerdown', unlockOnce, { passive: true });
+      window.addEventListener('keydown', unlockOnce, { passive: true });
+    })();
+  </script>
+
+  <!-- 3D COVERFLOW CAROUSEL ENGINE -->
+  <script>
+    (function () {
+      const stage = document.getElementById('coverflow-stage');
+      if (!stage) return;
+
+      const cards = Array.from(stage.querySelectorAll('.coverflow-card'));
+      const captionEl = document.getElementById('coverflow-caption');
+      const dotsContainer = document.getElementById('coverflow-dots');
+      const prevBtn = document.getElementById('coverflow-prev');
+      const nextBtn = document.getElementById('coverflow-next');
+
+      let activeIndex = 0;
+      let autoTimer = null;
+
+      const dots = cards.map((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Go to card ${idx + 1}`;
+        dot.className = 'h-1.5 rounded-full transition-all duration-300 cursor-pointer bg-white/20 w-2';
+        dot.addEventListener('click', () => {
+          goTo(idx);
+          restartAuto();
+        });
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function getCircularOffset(idx, current, total) {
+        let diff = idx - current;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        return diff;
+      }
+
+      function renderCoverflow() {
+        const total = cards.length;
+        const isNarrow = window.innerWidth < 640;
+        const stepX = isNarrow ? 76 : 112;
+
+        cards.forEach((card, idx) => {
+          const offset = getCircularOffset(idx, activeIndex, total);
+          const absOffset = Math.abs(offset);
+
+          let translateX = offset * stepX;
+          let translateZ = -absOffset * 95;
+          let scale = 1;
+          let rotateY = 0;
+          let opacity = 1;
+          let zIndex = 20 - absOffset;
+          let brightness = 1;
+          let pointerEvents = 'auto';
+
+          if (offset === 0) {
+            scale = 1.08;
+            rotateY = 0;
+            translateZ = 35;
+            zIndex = 30;
+            card.classList.add('is-active');
+          } else {
+            card.classList.remove('is-active');
+            rotateY = offset < 0 ? Math.min(26, absOffset * 16) : -Math.min(26, absOffset * 16);
+            scale = Math.max(0.7, 0.92 - (absOffset - 1) * 0.11);
+            brightness = Math.max(0.45, 0.78 - (absOffset - 1) * 0.16);
+
+            if (absOffset > 2) {
+              opacity = 0;
+              pointerEvents = 'none';
+            } else {
+              opacity = absOffset === 1 ? 0.88 : 0.58;
+            }
+          }
+
+          card.style.transform = `translate3d(${translateX}px, 0, ${translateZ}px) scale(${scale}) rotateY(${rotateY}deg)`;
+          card.style.opacity = String(opacity);
+          card.style.zIndex = String(zIndex);
+          card.style.filter = `brightness(${brightness})`;
+          card.style.pointerEvents = pointerEvents;
+        });
+
+        dots.forEach((dot, idx) => {
+          const isCurrent = idx === activeIndex;
+          dot.className = isCurrent
+            ? 'h-1.5 rounded-full transition-all duration-300 cursor-pointer bg-[#FF2A2A] w-5'
+            : 'h-1.5 rounded-full transition-all duration-300 cursor-pointer bg-white/25 hover:bg-white/50 w-1.5';
+        });
+
+        if (captionEl && cards[activeIndex]) {
+          captionEl.textContent = cards[activeIndex].getAttribute('data-caption') || '';
+        }
+      }
+
+      function goTo(idx) {
+        const total = cards.length;
+        activeIndex = ((idx % total) + total) % total;
+        renderCoverflow();
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          goTo(activeIndex + 1);
+        }, 2800);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAuto() {
+        startAuto();
+      }
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+          goTo(idx);
+          restartAuto();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goTo(activeIndex - 1);
+          restartAuto();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goTo(activeIndex + 1);
+          restartAuto();
+        });
+      }
+
+      stage.addEventListener('mouseenter', stopAuto);
+      stage.addEventListener('mouseleave', startAuto);
+      window.addEventListener('resize', renderCoverflow, { passive: true });
+
+      renderCoverflow();
+      startAuto();
+    })();
+  </script>
 
   <!-- MULTI-AGENT CURSOR ENGINE -->
   <script>
@@ -822,10 +1096,9 @@
         };
       });
 
-      const frames = Array.from(document.querySelectorAll('.agent-reveal'));
+      const frames = Array.from(document.querySelectorAll('.agent-reveal:not(.coverflow-card)'));
       const orbitAnchor = document.getElementById('orbit-anchor');
 
-      // Responsive Swarm Density: on mobile, run only 2 clean, high-intent agents
       function updateAgentVisibility() {
         const isMobile = window.innerWidth < 768;
         agents.forEach((agent) => {
@@ -859,26 +1132,25 @@
         const vw = window.innerWidth;
         const isMobile = vw < 768;
 
-        // Point the SVG arrow tip (~3px, 1.5px) directly onto the frame's corner edge handles
         const tipOffsetX = 3;
         const tipOffsetY = 1.5;
         let tx = r.left - tipOffsetX;
         let ty = r.top - tipOffsetY;
 
         switch (agent.offsetType) {
-          case 0: // Top-left corner handle
+          case 0:
             tx = r.left - tipOffsetX;
             ty = r.top - tipOffsetY;
             break;
-          case 1: // Top-right corner handle
+          case 1:
             tx = r.right - tipOffsetX;
             ty = r.top - tipOffsetY;
             break;
-          case 2: // Bottom-left corner handle
+          case 2:
             tx = r.left - tipOffsetX;
             ty = r.bottom - tipOffsetY;
             break;
-          case 3: // Bottom-right corner handle
+          case 3:
             tx = r.right - tipOffsetX;
             ty = r.bottom - tipOffsetY;
             break;
@@ -911,7 +1183,6 @@
           const other = activeAgents[i];
           if (other === agent || !other.targetEl || other.hiddenByOverlap) continue;
 
-          // Strictly forbid two cursors on the exact same corner of the same frame
           if (other.targetEl === frame && other.offsetType === offsetType) return true;
 
           const otherPos = getSlotCoords(other.targetEl, other.offsetType);
@@ -919,9 +1190,7 @@
           const dy = Math.abs(pos.y - otherPos.y);
           const otherIsRight = (other.offsetType === 1 || other.offsetType === 3);
 
-          // Same horizontal edge (both top or both bottom)
           if (dy < 36) {
-            // If badges extend toward each other or same direction, require wider spacing
             const minGapX = (isRightCorner === otherIsRight) ? 120 : (isRightCorner ? 40 : 145);
             if (dx < minGapX) return true;
           }
@@ -930,7 +1199,6 @@
       }
 
       function assignUniqueSlot(agent, visibleFrames, activeAgents, idx, time) {
-        // Build all (frame, offsetType) candidates, rotated by idx for even spread
         const candidates = [];
         for (let f = 0; f < visibleFrames.length; f++) {
           const frame = visibleFrames[(idx + f) % visibleFrames.length];
@@ -957,7 +1225,6 @@
           }
         }
 
-        // No non-overlapping unique edge slot available right now
         agent.targetEl = null;
         agent.hiddenByOverlap = true;
         agent.dwellUntil = time + 1200;
