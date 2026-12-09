@@ -893,7 +893,7 @@
     </button>
   </div>
 
-  <!-- CUSTOM THEMED GAME MODAL (ALL GAMES LOBBY TAB + 4 DISTINCT GAMES + CAR RACING WITH AUTO/CAR/LORRY) -->
+  <!-- CUSTOM THEMED GAME MODAL (ALL GAMES LOBBY TAB + 4 DISTINCT GAMES + CAR RACING WITH baground.jpeg & AUTO/CAR/LORRY) -->
   <div id="game-modal"
     class="fixed inset-0 z-[10001] hidden items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-md"
     role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
@@ -1262,7 +1262,7 @@
     </div>
   </div>
 
-  <!-- MULTI-GAME ENGINE (LOBBY + COLLECT + DODGE + VECTOR DASH + CAR RACING WITH AUTO/CAR/LORRY) -->
+  <!-- MULTI-GAME ENGINE (LOBBY + COLLECT + DODGE + VECTOR DASH + CAR RACING WITH baground.jpeg & AUTO/CAR/LORRY) -->
   <script>
     (function () {
       const modal = document.getElementById('game-modal');
@@ -1293,12 +1293,21 @@
       canvas.width = W;
       canvas.height = H;
 
+      // Load Car Racing Road Background (baground.jpeg)
+      const raceBgImg = new Image();
+      let raceBgReady = false;
+      raceBgImg.onload = () => {
+        raceBgReady = true;
+        if (!running && activeMode === 'race') draw();
+      };
+      raceBgImg.src = './baground.jpeg';
+
       // Load & Auto-Trim Vehicle Sprites (auto.png, car.png, lorry.png)
       const vehicleSpecs = {
         auto: {
           src: './auto.png',
-          w: 32,
-          h: 54,
+          w: 30,
+          h: 52,
           minSpeed: 150,
           maxSpeed: 205,
           fallbackFill: '#FACC15',
@@ -1306,8 +1315,8 @@
         },
         car: {
           src: './car.png',
-          w: 36,
-          h: 64,
+          w: 34,
+          h: 62,
           minSpeed: 195,
           maxSpeed: 265,
           fallbackFill: '#3B82F6',
@@ -1315,8 +1324,8 @@
         },
         lorry: {
           src: './lorry.png',
-          w: 40,
-          h: 92,
+          w: 38,
+          h: 88,
           minSpeed: 130,
           maxSpeed: 175,
           fallbackFill: '#F8FAFC',
@@ -1477,6 +1486,7 @@
       let particles = [];
       let floatingTexts = [];
       let roadScroll = 0;
+      let bgScrollY = 0;
       let spawnTimer = 0;
       let cellTimer = 0;
       let mineTimer = 0;
@@ -1485,14 +1495,15 @@
       let lastTime = 0;
       let keys = { left: false, right: false, up: false, down: false };
 
-      const roadLeft = 135;
-      const roadWidth = 330;
+      // Aligned to the 3-lane highway inside baground.jpeg (x: 171px to 429px on a 600px canvas)
+      const roadLeft = 171;
+      const roadWidth = 258;
       const roadLanes = [
         roadLeft + roadWidth * (1 / 6),
         roadLeft + roadWidth * (3 / 6),
         roadLeft + roadWidth * (5 / 6)
       ];
-      const car = { x: roadLanes[1], y: H - 62, w: 36, h: 64, speed: 325 };
+      const car = { x: roadLanes[1], y: H - 62, w: 34, h: 62, speed: 325 };
 
       const paddle = { x: W / 2 - 44, y: H - 28, w: 88, h: 12, speed: 440 };
       const runner = { x: W / 2, y: H - 48, r: 12, speed: 340 };
@@ -1730,6 +1741,7 @@
         particles = [];
         floatingTexts = [];
         roadScroll = 0;
+        bgScrollY = 0;
         spawnTimer = 0.15;
         cellTimer = 0.55;
         mineTimer = 0.6;
@@ -2047,6 +2059,7 @@
       function updateRace(dt) {
         const roadSpeed = 240 + Math.min(220, score * 2);
         roadScroll = (roadScroll + roadSpeed * dt) % 40;
+        bgScrollY = (bgScrollY + roadSpeed * dt) % H;
 
         if (keys.left) car.x -= car.speed * dt;
         if (keys.right) car.x += car.speed * dt;
@@ -2335,32 +2348,38 @@
             ctx.textAlign = 'center';
           }
         } else {
-          ctx.fillStyle = '#181818';
-          ctx.fillRect(roadLeft, 0, roadWidth, H);
+          // Seamless Scrolling Road Background (baground.jpeg)
+          if (raceBgReady) {
+            ctx.drawImage(raceBgImg, 0, bgScrollY - H, W, H);
+            ctx.drawImage(raceBgImg, 0, bgScrollY, W, H);
+          } else {
+            ctx.fillStyle = '#181818';
+            ctx.fillRect(roadLeft, 0, roadWidth, H);
 
-          ctx.strokeStyle = '#FF2A2A';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(roadLeft, 0);
-          ctx.lineTo(roadLeft, H);
-          ctx.moveTo(roadLeft + roadWidth, 0);
-          ctx.lineTo(roadLeft + roadWidth, H);
-          ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([18, 22]);
-          ctx.lineDashOffset = -roadScroll;
-          [roadLeft + roadWidth / 3, roadLeft + (roadWidth * 2) / 3].forEach((lx) => {
+            ctx.strokeStyle = '#FF2A2A';
+            ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(lx, 0);
-            ctx.lineTo(lx, H);
+            ctx.moveTo(roadLeft, 0);
+            ctx.lineTo(roadLeft, H);
+            ctx.moveTo(roadLeft + roadWidth, 0);
+            ctx.lineTo(roadLeft + roadWidth, H);
             ctx.stroke();
-          });
-          ctx.setLineDash([]);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([18, 22]);
+            ctx.lineDashOffset = -roadScroll;
+            [roadLeft + roadWidth / 3, roadLeft + (roadWidth * 2) / 3].forEach((lx) => {
+              ctx.beginPath();
+              ctx.moveTo(lx, 0);
+              ctx.lineTo(lx, H);
+              ctx.stroke();
+            });
+            ctx.setLineDash([]);
+          }
 
           boosts.forEach((b) => {
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
             ctx.strokeStyle = '#10B981';
             ctx.lineWidth = 2;
             ctx.fillRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
