@@ -312,10 +312,16 @@
         <a href="#experience" class="hover:text-white transition">03.EXPERIENCE</a>
         <a href="#toolkit" class="hover:text-white transition">04.TOOLKIT</a>
       </div>
-      <a href="#contact"
-        class="px-3.5 py-1.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
-        HIRE / COLLAB
-      </a>
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-game
+          class="px-3.5 py-1.5 rounded-full border border-[#FF2A2A]/70 bg-[#FF2A2A]/15 hover:bg-[#FF2A2A] text-white font-mono-tech text-[11px] font-bold tracking-wider transition cursor-pointer">
+          GAME
+        </button>
+        <a href="#contact"
+          class="px-3.5 py-1.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-[11px] font-bold tracking-wider transition">
+          HIRE / COLLAB
+        </a>
+      </div>
     </nav>
   </header>
 
@@ -881,6 +887,85 @@
       class="px-2 sm:px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 transition cursor-pointer whitespace-nowrap">
       X-RAY
     </button>
+    <button type="button" data-open-game
+      class="px-2 sm:px-2.5 py-1 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-bold transition cursor-pointer whitespace-nowrap">
+      GAME
+    </button>
+  </div>
+
+  <!-- CUSTOM THEMED GAME MODAL (3 DISTINCT GAMES + AUTOPLAY MUSIC + SFX) -->
+  <div id="game-modal"
+    class="fixed inset-0 z-[10001] hidden items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+    <div
+      class="relative w-full max-w-2xl bg-[#0B0B0B] border border-white/15 shadow-2xl flex flex-col min-w-0">
+      <span class="handle tl !bg-[#FF2A2A]"></span><span class="handle tr !bg-[#FF2A2A]"></span>
+      <span class="handle bl !bg-[#FF2A2A]"></span><span class="handle br !bg-[#FF2A2A]"></span>
+
+      <!-- Modal Header -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3 border-b border-white/10 bg-[#121212]/90 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="tab-game-catch" type="button"
+            class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            JETTUS COLLECT
+          </button>
+          <button id="tab-game-dodge" type="button"
+            class="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            PULSE DODGE
+          </button>
+          <button id="tab-game-dash" type="button"
+            class="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            VECTOR DASH
+          </button>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="font-mono-tech text-[11px] text-neutral-300">
+            POINTS: <span id="game-score" class="text-emerald-400 font-bold">0</span>
+            <span class="text-neutral-600 mx-1">|</span>
+            HI: <span id="game-best" class="text-[#FF2A2A] font-bold">0</span>
+          </div>
+          <button id="btn-sfx-toggle" type="button"
+            class="px-2.5 py-1 rounded-full border border-white/15 hover:border-emerald-400 text-emerald-400 font-mono-tech text-[10px] tracking-wider transition cursor-pointer">
+            SFX: ON
+          </button>
+          <button id="btn-close-game" type="button"
+            class="px-3 py-1.5 rounded-full border border-white/20 hover:border-white text-neutral-300 hover:text-white font-mono-tech text-[10px] tracking-wider transition cursor-pointer">
+            CLOSE
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Canvas Wrapper -->
+      <div class="relative bg-[#070707] w-full flex flex-col items-center justify-center p-3 sm:p-4">
+        <div id="game-hud-bar" class="w-full flex items-center justify-between font-mono-tech text-[10px] text-neutral-400 mb-2 px-1">
+          <span>POINTS: <span class="text-emerald-400 font-bold">+1, +2, +3, +5, +10</span></span>
+          <span>RED BOX: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>
+        </div>
+
+        <div class="relative w-full max-w-[600px] aspect-[16/10] border border-white/15 bg-[#0A0A0A] overflow-hidden">
+          <canvas id="avionics-game-canvas" class="w-full h-full block touch-none"></canvas>
+
+          <!-- Start / Game Over Overlay -->
+          <div id="game-overlay"
+            class="absolute inset-0 bg-[#0A0A0A]/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
+            <div id="game-status-tag" class="font-mono-tech text-[10px] tracking-widest text-[#FF2A2A] uppercase mb-1">
+              JETTUS POINT COLLECTING
+            </div>
+            <h3 id="game-modal-title" class="font-display text-3xl sm:text-5xl text-white mb-2">
+              JETTUS POINT COLLECTING
+            </h3>
+            <p id="game-overlay-desc" class="font-mono-tech text-[11px] text-neutral-400 max-w-sm mb-5">
+              Catch green point boxes (+1, +2, +3, +5, +10) to score. Touching any red box is instant OUT!
+            </p>
+            <button id="btn-start-game" type="button"
+              class="px-6 py-2.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition cursor-pointer shadow-lg shadow-red-600/30">
+              START SEQUENCE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- CUSTOM THEMED RESUME MODAL -->
@@ -1090,6 +1175,846 @@
       </div>
     </div>
   </div>
+
+  <!-- TRIPLE GAME ENGINE (COLLECT + DODGE + MODERN VECTOR DASH) + WEB AUDIO SFX -->
+  <script>
+    (function () {
+      const modal = document.getElementById('game-modal');
+      const closeBtn = document.getElementById('btn-close-game');
+      const startBtn = document.getElementById('btn-start-game');
+      const sfxBtn = document.getElementById('btn-sfx-toggle');
+      const overlay = document.getElementById('game-overlay');
+      const statusTag = document.getElementById('game-status-tag');
+      const modalTitle = document.getElementById('game-modal-title');
+      const overlayDesc = document.getElementById('game-overlay-desc');
+      const hudBar = document.getElementById('game-hud-bar');
+      const tabCatch = document.getElementById('tab-game-catch');
+      const tabDodge = document.getElementById('tab-game-dodge');
+      const tabDash = document.getElementById('tab-game-dash');
+      const scoreEl = document.getElementById('game-score');
+      const bestEl = document.getElementById('game-best');
+      const canvas = document.getElementById('avionics-game-canvas');
+      if (!modal || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const W = 600;
+      const H = 375;
+      canvas.width = W;
+      canvas.height = H;
+
+      let sfxEnabled = true;
+      let audioCtx = null;
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.08) {
+        if (!sfxEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {}
+      }
+
+      function sfxStart() {
+        playTone(440, 0.09, 'triangle', 0.07);
+        setTimeout(() => playTone(660, 0.12, 'triangle', 0.07), 70);
+      }
+
+      function sfxDash() {
+        playTone(320, 0.07, 'sine', 0.06);
+        setTimeout(() => playTone(780, 0.09, 'triangle', 0.06), 35);
+      }
+
+      function sfxScore(pts) {
+        const pitch = Math.min(1180, 520 + pts * 40);
+        playTone(pitch, 0.09, 'sine', 0.08);
+      }
+
+      function sfxOut() {
+        playTone(190, 0.16, 'sawtooth', 0.09);
+        setTimeout(() => playTone(110, 0.22, 'sawtooth', 0.08), 110);
+      }
+
+      if (sfxBtn) {
+        sfxBtn.addEventListener('click', () => {
+          sfxEnabled = !sfxEnabled;
+          sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+          sfxBtn.classList.toggle('text-emerald-400', sfxEnabled);
+          sfxBtn.classList.toggle('border-emerald-400', sfxEnabled);
+          sfxBtn.classList.toggle('text-neutral-400', !sfxEnabled);
+        });
+      }
+
+      let activeMode = 'catch'; // 'catch' | 'dodge' | 'dash'
+      let bestScores = {
+        catch: Number(localStorage.getItem('jetly_catch_best') || localStorage.getItem('jetly_avionics_best') || 0),
+        dodge: Number(localStorage.getItem('jetly_dodge_best') || 0),
+        dash: Number(localStorage.getItem('jetly_dash_best') || 0)
+      };
+
+      let running = false;
+      let rafId = null;
+      let score = 0;
+      let combo = 1;
+      let packets = [];
+      let orbs = [];
+      let mines = [];
+      let trail = [];
+      let shockwaves = [];
+      let particles = [];
+      let floatingTexts = [];
+      let spawnTimer = 0;
+      let cellTimer = 0;
+      let mineTimer = 0;
+      let lastTime = 0;
+      let keys = { left: false, right: false, up: false, down: false };
+
+      const paddle = { x: W / 2 - 44, y: H - 28, w: 88, h: 12, speed: 440 };
+      const runner = { x: W / 2, y: H - 48, r: 12, speed: 340 };
+      const drone = {
+        x: W / 2,
+        y: H / 2,
+        vx: 0,
+        vy: 0,
+        aimAngle: -Math.PI / 2,
+        r: 11,
+        dashCooldown: 0
+      };
+      const pointValues = [1, 2, 3, 5, 10];
+
+      function syncBestDisplay() {
+        if (bestEl) bestEl.textContent = String(bestScores[activeMode] || 0);
+      }
+
+      function styleTab(btn, isActive) {
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer';
+      }
+
+      function setMode(mode) {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        activeMode = mode;
+        score = 0;
+        combo = 1;
+        packets = [];
+        orbs = [];
+        mines = [];
+        trail = [];
+        shockwaves = [];
+        particles = [];
+        floatingTexts = [];
+        scoreEl.textContent = '0';
+        syncBestDisplay();
+
+        styleTab(tabCatch, activeMode === 'catch');
+        styleTab(tabDodge, activeMode === 'dodge');
+        styleTab(tabDash, activeMode === 'dash');
+
+        if (activeMode === 'catch') {
+          modalTitle.textContent = 'JETTUS POINT COLLECTING';
+          statusTag.textContent = 'JETTUS POINT COLLECTING';
+          overlayDesc.textContent = 'Catch green point boxes (+1, +2, +3, +5, +10) to score. Touching any red box is instant OUT!';
+          hudBar.innerHTML = '<span>POINTS: <span class="text-emerald-400 font-bold">+1, +2, +3, +5, +10</span></span><span>RED BOX: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>';
+        } else if (activeMode === 'dodge') {
+          modalTitle.textContent = 'PULSE DODGE';
+          statusTag.textContent = 'PULSE DODGE // ARENA SURVIVAL';
+          overlayDesc.textContent = 'Move with mouse, touch, or WASD / Arrow keys. Collect green cells (+2) and dodge red hazards!';
+          hudBar.innerHTML = '<span>GREEN CELL: <span class="text-emerald-400 font-bold">+2 POINTS</span></span><span>RED HAZARD: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>';
+        } else {
+          modalTitle.textContent = 'VECTOR DASH';
+          statusTag.textContent = 'VECTOR DASH // AIM & THRUST ARCADE';
+          overlayDesc.textContent = 'Aim with cursor/touch or WASD/Arrows and click/tap/Space to boost-dash into green cores (+5 × combo) while evading red mines!';
+          hudBar.innerHTML = '<span>CORE BOOST: <span class="text-emerald-400 font-bold">+5 × COMBO</span></span><span>RED MINE: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>';
+        }
+
+        startBtn.textContent = 'START SEQUENCE';
+        overlay.classList.remove('hidden');
+        draw();
+      }
+
+      function openGame() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (typeof window.jetlyPlayMusic === 'function') {
+          window.jetlyPlayMusic();
+        }
+        draw();
+      }
+
+      function closeGame() {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function spawnDashOrb() {
+        const margin = 36;
+        orbs.push({
+          x: margin + Math.random() * (W - margin * 2),
+          y: margin + Math.random() * (H - margin * 2),
+          r: 12,
+          pulse: Math.random() * Math.PI * 2,
+          ttl: 7.5
+        });
+      }
+
+      function spawnDashMine() {
+        const edge = Math.floor(Math.random() * 4);
+        let x = 24;
+        let y = 24;
+        if (edge === 0) { x = 20 + Math.random() * (W - 40); y = 14; }
+        else if (edge === 1) { x = W - 14; y = 20 + Math.random() * (H - 40); }
+        else if (edge === 2) { x = 20 + Math.random() * (W - 40); y = H - 14; }
+        else { x = 14; y = 20 + Math.random() * (H - 40); }
+
+        const angleToCenter = Math.atan2(H / 2 - y + (Math.random() - 0.5) * 180, W / 2 - x + (Math.random() - 0.5) * 180);
+        const speed = 65 + Math.random() * 55 + Math.min(95, score * 0.8);
+        mines.push({
+          x,
+          y,
+          vx: Math.cos(angleToCenter) * speed,
+          vy: Math.sin(angleToCenter) * speed,
+          r: 11,
+          spin: Math.random() * Math.PI * 2
+        });
+      }
+
+      function triggerDash() {
+        if (!running || activeMode !== 'dash' || drone.dashCooldown > 0) return;
+        sfxDash();
+        drone.vx = Math.cos(drone.aimAngle) * 430;
+        drone.vy = Math.sin(drone.aimAngle) * 430;
+        drone.dashCooldown = 0.34;
+        shockwaves.push({ x: drone.x, y: drone.y, r: 8, maxR: 42, life: 0.28, color: '#38BDF8' });
+      }
+
+      function resetGame() {
+        if (typeof window.jetlyPlayMusic === 'function') {
+          window.jetlyPlayMusic();
+        }
+        sfxStart();
+        score = 0;
+        combo = 1;
+        packets = [];
+        orbs = [];
+        mines = [];
+        trail = [];
+        shockwaves = [];
+        particles = [];
+        floatingTexts = [];
+        spawnTimer = 0.15;
+        cellTimer = 0.55;
+        mineTimer = 0.6;
+        paddle.x = W / 2 - paddle.w / 2;
+        runner.x = W / 2;
+        runner.y = H - 48;
+        drone.x = W / 2;
+        drone.y = H / 2;
+        drone.vx = 0;
+        drone.vy = 0;
+        drone.aimAngle = -Math.PI / 2;
+        drone.dashCooldown = 0;
+
+        if (activeMode === 'dash') {
+          spawnDashOrb();
+          spawnDashOrb();
+          spawnDashMine();
+          spawnDashMine();
+        }
+
+        scoreEl.textContent = '0';
+        overlay.classList.add('hidden');
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function endGame() {
+        running = false;
+        sfxOut();
+        if (score > bestScores[activeMode]) {
+          bestScores[activeMode] = score;
+          localStorage.setItem('jetly_catch_best', String(bestScores.catch));
+          localStorage.setItem('jetly_dodge_best', String(bestScores.dodge));
+          localStorage.setItem('jetly_dash_best', String(bestScores.dash));
+          syncBestDisplay();
+        }
+        statusTag.textContent = 'CRITICAL HIT — OUT!';
+        overlayDesc.textContent = `You hit a red hazard and are OUT! High score: ${bestScores[activeMode]}.`;
+        startBtn.textContent = 'PLAY AGAIN';
+        overlay.classList.remove('hidden');
+      }
+
+      function spawnCatchPacket() {
+        const isPointBox = Math.random() > 0.34;
+        const pts = isPointBox
+          ? pointValues[Math.floor(Math.random() * pointValues.length)]
+          : 0;
+        const label = isPointBox ? `+${pts}` : 'OUT';
+        const w = 48;
+        const h = 24;
+        const speedBoost = Math.min(240, score * 2.5);
+        packets.push({
+          x: 16 + Math.random() * (W - w - 32),
+          y: -h,
+          w,
+          h,
+          vy: 150 + Math.random() * 80 + speedBoost,
+          isPointBox,
+          pts,
+          label
+        });
+      }
+
+      function spawnDodgeHazard() {
+        const w = 34;
+        const h = 22;
+        const speedBoost = Math.min(220, score * 3);
+        packets.push({
+          x: 14 + Math.random() * (W - w - 28),
+          y: -h,
+          w,
+          h,
+          vx: (Math.random() - 0.5) * 90,
+          vy: 155 + Math.random() * 85 + speedBoost,
+          isPointBox: false,
+          pts: 0,
+          label: 'OUT'
+        });
+      }
+
+      function spawnDodgeCell() {
+        const w = 28;
+        const h = 28;
+        packets.push({
+          x: 20 + Math.random() * (W - w - 40),
+          y: -h,
+          w,
+          h,
+          vx: 0,
+          vy: 130 + Math.random() * 50,
+          isPointBox: true,
+          pts: 2,
+          label: '+2'
+        });
+      }
+
+      function emitParticles(x, y, color) {
+        for (let i = 0; i < 12; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const spd = 45 + Math.random() * 115;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            life: 0.38,
+            color
+          });
+        }
+      }
+
+      function updateCatch(dt) {
+        if (keys.left) paddle.x -= paddle.speed * dt;
+        if (keys.right) paddle.x += paddle.speed * dt;
+        paddle.x = Math.max(8, Math.min(W - paddle.w - 8, paddle.x));
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnCatchPacket();
+          spawnTimer = Math.max(0.28, 0.72 - score * 0.004);
+        }
+
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const p = packets[i];
+          p.y += p.vy * dt;
+
+          const hit =
+            p.x < paddle.x + paddle.w &&
+            p.x + p.w > paddle.x &&
+            p.y < paddle.y + paddle.h &&
+            p.y + p.h > paddle.y;
+
+          if (hit) {
+            if (p.isPointBox) {
+              score += p.pts;
+              scoreEl.textContent = String(score);
+              sfxScore(p.pts);
+              emitParticles(p.x + p.w / 2, p.y + p.h / 2, '#10B981');
+              floatingTexts.push({ x: p.x + p.w / 2, y: p.y, text: `+${p.pts}`, life: 0.65 });
+              packets.splice(i, 1);
+              continue;
+            } else {
+              emitParticles(p.x + p.w / 2, p.y + p.h / 2, '#FF2A2A');
+              packets.splice(i, 1);
+              draw();
+              endGame();
+              return;
+            }
+          }
+
+          if (p.y > H) packets.splice(i, 1);
+        }
+      }
+
+      function updateDodge(dt) {
+        if (keys.left) runner.x -= runner.speed * dt;
+        if (keys.right) runner.x += runner.speed * dt;
+        if (keys.up) runner.y -= runner.speed * dt;
+        if (keys.down) runner.y += runner.speed * dt;
+        runner.x = Math.max(runner.r + 6, Math.min(W - runner.r - 6, runner.x));
+        runner.y = Math.max(runner.r + 6, Math.min(H - runner.r - 6, runner.y));
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnDodgeHazard();
+          spawnTimer = Math.max(0.25, 0.65 - score * 0.005);
+        }
+
+        cellTimer -= dt;
+        if (cellTimer <= 0) {
+          spawnDodgeCell();
+          cellTimer = 1.45;
+        }
+
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const p = packets[i];
+          p.x += (p.vx || 0) * dt;
+          p.y += p.vy * dt;
+          if (p.x < 6 || p.x + p.w > W - 6) p.vx = -(p.vx || 0);
+
+          const closestX = Math.max(p.x, Math.min(runner.x, p.x + p.w));
+          const closestY = Math.max(p.y, Math.min(runner.y, p.y + p.h));
+          const dx = runner.x - closestX;
+          const dy = runner.y - closestY;
+          const hit = (dx * dx + dy * dy) < (runner.r * runner.r);
+
+          if (hit) {
+            if (p.isPointBox) {
+              score += p.pts;
+              scoreEl.textContent = String(score);
+              sfxScore(p.pts);
+              emitParticles(p.x + p.w / 2, p.y + p.h / 2, '#10B981');
+              floatingTexts.push({ x: p.x + p.w / 2, y: p.y, text: `+${p.pts}`, life: 0.65 });
+              packets.splice(i, 1);
+              continue;
+            } else {
+              emitParticles(runner.x, runner.y, '#FF2A2A');
+              packets.splice(i, 1);
+              draw();
+              endGame();
+              return;
+            }
+          }
+
+          if (p.y > H + 30) packets.splice(i, 1);
+        }
+      }
+
+      function updateDash(dt) {
+        let kx = 0;
+        let ky = 0;
+        if (keys.left) kx -= 1;
+        if (keys.right) kx += 1;
+        if (keys.up) ky -= 1;
+        if (keys.down) ky += 1;
+
+        if (kx !== 0 || ky !== 0) {
+          const len = Math.hypot(kx, ky);
+          kx /= len;
+          ky /= len;
+          drone.aimAngle = Math.atan2(ky, kx);
+          drone.vx += kx * 920 * dt;
+          drone.vy += ky * 920 * dt;
+        }
+
+        if (drone.dashCooldown > 0) {
+          drone.dashCooldown = Math.max(0, drone.dashCooldown - dt);
+        }
+
+        drone.x += drone.vx * dt;
+        drone.y += drone.vy * dt;
+        const damping = Math.pow(0.035, dt);
+        drone.vx *= damping;
+        drone.vy *= damping;
+
+        if (drone.x < drone.r + 8) { drone.x = drone.r + 8; drone.vx = Math.abs(drone.vx) * 0.5; }
+        if (drone.x > W - drone.r - 8) { drone.x = W - drone.r - 8; drone.vx = -Math.abs(drone.vx) * 0.5; }
+        if (drone.y < drone.r + 8) { drone.y = drone.r + 8; drone.vy = Math.abs(drone.vy) * 0.5; }
+        if (drone.y > H - drone.r - 8) { drone.y = H - drone.r - 8; drone.vy = -Math.abs(drone.vy) * 0.5; }
+
+        trail.push({ x: drone.x, y: drone.y, life: 0.24 });
+        if (trail.length > 22) trail.shift();
+
+        mineTimer -= dt;
+        if (mineTimer <= 0 && mines.length < 7) {
+          spawnDashMine();
+          mineTimer = Math.max(1.1, 2.2 - score * 0.008);
+        }
+
+        if (orbs.length < 2) {
+          spawnDashOrb();
+        }
+
+        for (let i = orbs.length - 1; i >= 0; i--) {
+          const o = orbs[i];
+          o.pulse += dt * 5;
+          o.ttl -= dt;
+          if (o.ttl <= 0) {
+            orbs.splice(i, 1);
+            combo = 1;
+            continue;
+          }
+
+          const dist = Math.hypot(drone.x - o.x, drone.y - o.y);
+          if (dist < drone.r + o.r + 2) {
+            const gained = 5 * combo;
+            score += gained;
+            scoreEl.textContent = String(score);
+            sfxScore(gained);
+            shockwaves.push({ x: o.x, y: o.y, r: 6, maxR: 34, life: 0.25, color: '#10B981' });
+            emitParticles(o.x, o.y, '#10B981');
+            floatingTexts.push({
+              x: o.x,
+              y: o.y - 6,
+              text: combo > 1 ? `+${gained} (${combo}x)` : `+${gained}`,
+              life: 0.72
+            });
+            combo = Math.min(5, combo + 1);
+            orbs.splice(i, 1);
+            spawnDashOrb();
+          }
+        }
+
+        for (let i = mines.length - 1; i >= 0; i--) {
+          const m = mines[i];
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          m.spin += dt * 4;
+
+          if (m.x < m.r + 4 || m.x > W - m.r - 4) m.vx *= -1;
+          if (m.y < m.r + 4 || m.y > H - m.r - 4) m.vy *= -1;
+          m.x = Math.max(m.r + 4, Math.min(W - m.r - 4, m.x));
+          m.y = Math.max(m.r + 4, Math.min(H - m.r - 4, m.y));
+
+          const dist = Math.hypot(drone.x - m.x, drone.y - m.y);
+          if (dist < drone.r + m.r - 1) {
+            emitParticles(drone.x, drone.y, '#FF2A2A');
+            shockwaves.push({ x: drone.x, y: drone.y, r: 8, maxR: 48, life: 0.35, color: '#FF2A2A' });
+            draw();
+            endGame();
+            return;
+          }
+        }
+      }
+
+      function update(dt) {
+        if (activeMode === 'catch') {
+          updateCatch(dt);
+        } else if (activeMode === 'dodge') {
+          updateDodge(dt);
+        } else {
+          updateDash(dt);
+        }
+        if (!running) return;
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= dt;
+          if (trail[i].life <= 0) trail.splice(i, 1);
+        }
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.life -= dt;
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 14);
+          if (sw.life <= 0) shockwaves.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y -= 38 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = '#0A0A0A';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 30) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 30) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+          ctx.stroke();
+        }
+
+        ctx.font = 'bold 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (activeMode !== 'dash') {
+          packets.forEach((p) => {
+            ctx.fillStyle = p.isPointBox ? 'rgba(16, 185, 129, 0.22)' : 'rgba(255, 42, 42, 0.28)';
+            ctx.strokeStyle = p.isPointBox ? '#10B981' : '#FF2A2A';
+            ctx.lineWidth = 1.75;
+            ctx.fillRect(p.x, p.y, p.w, p.h);
+            ctx.strokeRect(p.x, p.y, p.w, p.h);
+
+            ctx.fillStyle = p.isPointBox ? '#34D399' : '#FF4D4D';
+            ctx.fillText(p.label, p.x + p.w / 2, p.y + p.h / 2 + 0.5);
+          });
+        } else {
+          // Radar ring motif in center
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, 85, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Shockwaves
+          shockwaves.forEach((sw) => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, sw.life / 0.35);
+            ctx.strokeStyle = sw.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Motion trail
+          trail.forEach((tr, idx) => {
+            const ratio = (idx + 1) / trail.length;
+            ctx.save();
+            ctx.globalAlpha = ratio * 0.45;
+            ctx.fillStyle = '#38BDF8';
+            ctx.beginPath();
+            ctx.arc(tr.x, tr.y, drone.r * ratio * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // Green Energy Cores (+5)
+          orbs.forEach((o) => {
+            const ringR = o.r + 4 + Math.sin(o.pulse) * 2.5;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, ringR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#34D399';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.fillText('+5', o.x, o.y + 0.5);
+            ctx.restore();
+          });
+
+          // Red Hazard Mines (OUT)
+          mines.forEach((m) => {
+            ctx.save();
+            ctx.translate(m.x, m.y);
+            ctx.rotate(m.spin);
+            ctx.fillStyle = 'rgba(255, 42, 42, 0.26)';
+            ctx.strokeStyle = '#FF2A2A';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let k = 0; k < 4; k++) {
+              const ang = (k * Math.PI) / 2;
+              const px = Math.cos(ang) * (m.r + 3);
+              const py = Math.sin(ang) * (m.r + 3);
+              if (k === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.rotate(-m.spin);
+            ctx.fillStyle = '#FF4D4D';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.fillText('OUT', 0, 0.5);
+            ctx.restore();
+          });
+
+          // Aim vector line + Dash Drone
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(drone.x, drone.y);
+          ctx.lineTo(drone.x + Math.cos(drone.aimAngle) * 32, drone.y + Math.sin(drone.aimAngle) * 32);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.translate(drone.x, drone.y);
+          ctx.rotate(drone.aimAngle);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#38BDF8';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(15, 0);
+          ctx.lineTo(-10, -10);
+          ctx.lineTo(-5, 0);
+          ctx.lineTo(-10, 10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          if (combo > 1) {
+            ctx.fillStyle = '#34D399';
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`COMBO ${combo}x`, 12, 18);
+            ctx.textAlign = 'center';
+          }
+        }
+
+        ctx.font = 'bold 12px "JetBrains Mono", monospace';
+        floatingTexts.forEach((ft) => {
+          ctx.globalAlpha = Math.max(0, ft.life / 0.72);
+          ctx.fillStyle = '#34D399';
+          ctx.fillText(ft.text, ft.x, ft.y);
+        });
+        ctx.globalAlpha = 1;
+
+        if (activeMode === 'catch') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+          ctx.fillStyle = '#10B981';
+          ctx.fillRect(paddle.x + 12, paddle.y + 3, paddle.w - 24, 2.5);
+        } else if (activeMode === 'dodge') {
+          ctx.beginPath();
+          ctx.arc(runner.x, runner.y, runner.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#FF2A2A';
+          ctx.stroke();
+        }
+
+        particles.forEach((pt) => {
+          ctx.globalAlpha = Math.max(0, pt.life / 0.38);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        update(dt);
+        if (running) {
+          draw();
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function movePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const relY = ((clientY - rect.top) / rect.height) * H;
+        if (activeMode === 'catch') {
+          paddle.x = Math.max(8, Math.min(W - paddle.w - 8, relX - paddle.w / 2));
+        } else if (activeMode === 'dodge') {
+          runner.x = Math.max(runner.r + 6, Math.min(W - runner.r - 6, relX));
+          runner.y = Math.max(runner.r + 6, Math.min(H - runner.r - 6, relY));
+        } else {
+          drone.aimAngle = Math.atan2(relY - drone.y, relX - drone.x);
+        }
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (running) movePointer(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!running) return;
+        movePointer(e.clientX, e.clientY);
+        if (activeMode === 'dash') triggerDash();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (activeMode === 'dash' && running && (e.code === 'Space' || e.key === 'Shift')) {
+          e.preventDefault();
+          triggerDash();
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = true;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = true;
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeGame();
+      });
+
+      document.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
+      });
+
+      tabCatch.addEventListener('click', () => setMode('catch'));
+      tabDodge.addEventListener('click', () => setMode('dodge'));
+      tabDash.addEventListener('click', () => setMode('dash'));
+
+      document.querySelectorAll('[data-open-game]').forEach((btn) => {
+        btn.addEventListener('click', openGame);
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeGame);
+      if (startBtn) startBtn.addEventListener('click', resetGame);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeGame();
+      });
+
+      syncBestDisplay();
+      draw();
+    })();
+  </script>
 
   <!-- RESUME MODAL CONTROLLER -->
   <script>
@@ -1328,13 +2253,17 @@
           try {
             await audio.play();
           } catch (err) {
-            musicEnabled = false;
+            // Keep musicEnabled true so the next user gesture starts playback automatically
           }
         } else {
           audio.pause();
         }
         syncButton();
       }
+
+      window.jetlyPlayMusic = function () {
+        setMusicState(true);
+      };
 
       toggleBtn.addEventListener('click', () => {
         setMusicState(!musicEnabled);
@@ -1838,6 +2767,7 @@
       });
     })();
   </script>
+
 </body>
 
 </html>
