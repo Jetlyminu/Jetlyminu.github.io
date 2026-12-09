@@ -893,7 +893,7 @@
     </button>
   </div>
 
-  <!-- CUSTOM THEMED GAME MODAL (3 DISTINCT GAMES + AUTOPLAY MUSIC + SFX) -->
+  <!-- CUSTOM THEMED GAME MODAL (ALL GAMES LOBBY TAB + 4 DISTINCT GAMES + CAR RACING WITH AUTO/CAR/LORRY) -->
   <div id="game-modal"
     class="fixed inset-0 z-[10001] hidden items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-md"
     role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
@@ -904,24 +904,32 @@
 
       <!-- Modal Header -->
       <div
-        class="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3 border-b border-white/10 bg-[#121212]/90 shrink-0">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-3 border-b border-white/10 bg-[#121212]/90 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="tab-game-lobby" type="button"
+            class="px-2.5 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            ALL GAMES
+          </button>
           <button id="tab-game-catch" type="button"
-            class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
-            JETTUS COLLECT
+            class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            COLLECT
           </button>
           <button id="tab-game-dodge" type="button"
-            class="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
-            PULSE DODGE
+            class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            DODGE
           </button>
           <button id="tab-game-dash" type="button"
-            class="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
             VECTOR DASH
           </button>
+          <button id="tab-game-race" type="button"
+            class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+            CAR RACING
+          </button>
         </div>
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2">
           <div class="font-mono-tech text-[11px] text-neutral-300">
-            POINTS: <span id="game-score" class="text-emerald-400 font-bold">0</span>
+            PTS: <span id="game-score" class="text-emerald-400 font-bold">0</span>
             <span class="text-neutral-600 mx-1">|</span>
             HI: <span id="game-best" class="text-[#FF2A2A] font-bold">0</span>
           </div>
@@ -936,8 +944,69 @@
         </div>
       </div>
 
-      <!-- Game Canvas Wrapper -->
-      <div class="relative bg-[#070707] w-full flex flex-col items-center justify-center p-3 sm:p-4">
+      <!-- ALL GAMES SELECTION TAB VIEW -->
+      <div id="games-lobby-view" class="p-4 sm:p-6 bg-[#070707] space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <div>
+            <div class="font-mono-tech text-[10px] tracking-widest text-[#FF2A2A] uppercase">ARCADE SELECTOR</div>
+            <h3 class="font-display text-2xl sm:text-3xl text-white mt-0.5">CHOOSE YOUR GAME</h3>
+          </div>
+          <span class="font-mono-tech text-[10px] text-neutral-400">4 MODES AVAILABLE</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-select-game="catch"
+            class="text-left p-4 bg-[#121212] hover:bg-[#181818] border border-white/10 hover:border-[#FF2A2A] transition cursor-pointer group">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-emerald-400 mb-1">
+              <span>01 // PADDLE CATCH</span>
+              <span class="text-neutral-500">HI: <span data-best-for="catch">0</span></span>
+            </div>
+            <div class="font-display text-2xl text-white group-hover:text-[#FF2A2A] transition">JETTUS COLLECT</div>
+            <p class="font-mono-tech text-[11px] text-neutral-400 mt-1">
+              Catch green boxes (+1 to +10). Red boxes mean instant OUT.
+            </p>
+          </button>
+
+          <button type="button" data-select-game="dodge"
+            class="text-left p-4 bg-[#121212] hover:bg-[#181818] border border-white/10 hover:border-[#FF2A2A] transition cursor-pointer group">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-emerald-400 mb-1">
+              <span>02 // ARENA SURVIVAL</span>
+              <span class="text-neutral-500">HI: <span data-best-for="dodge">0</span></span>
+            </div>
+            <div class="font-display text-2xl text-white group-hover:text-[#FF2A2A] transition">PULSE DODGE</div>
+            <p class="font-mono-tech text-[11px] text-neutral-400 mt-1">
+              Weave across the grid for +2 green cells and dodge red hazards.
+            </p>
+          </button>
+
+          <button type="button" data-select-game="dash"
+            class="text-left p-4 bg-[#121212] hover:bg-[#181818] border border-white/10 hover:border-[#FF2A2A] transition cursor-pointer group">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-sky-400 mb-1">
+              <span>03 // AIM &amp; THRUST</span>
+              <span class="text-neutral-500">HI: <span data-best-for="dash">0</span></span>
+            </div>
+            <div class="font-display text-2xl text-white group-hover:text-[#FF2A2A] transition">VECTOR DASH</div>
+            <p class="font-mono-tech text-[11px] text-neutral-400 mt-1">
+              Aim &amp; boost-dash into green cores (+5 × combo) past spinning mines.
+            </p>
+          </button>
+
+          <button type="button" data-select-game="race"
+            class="text-left p-4 bg-[#121212] hover:bg-[#181818] border border-[#FF2A2A]/50 hover:border-[#FF2A2A] transition cursor-pointer group">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-[#FF2A2A] mb-1">
+              <span>04 // HIGHWAY RACER</span>
+              <span class="text-neutral-400">HI: <span data-best-for="race">0</span></span>
+            </div>
+            <div class="font-display text-2xl text-white group-hover:text-[#FF2A2A] transition">CAR RACING</div>
+            <p class="font-mono-tech text-[11px] text-neutral-400 mt-1">
+              Drive Car, Auto, or Lorry, grab +5 boosts, and weave past traffic!
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTIVE GAME PLAY VIEW -->
+      <div id="game-play-view" class="hidden relative bg-[#070707] w-full flex-col items-center justify-center p-3 sm:p-4">
         <div id="game-hud-bar" class="w-full flex items-center justify-between font-mono-tech text-[10px] text-neutral-400 mb-2 px-1">
           <span>POINTS: <span class="text-emerald-400 font-bold">+1, +2, +3, +5, +10</span></span>
           <span>RED BOX: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>
@@ -955,9 +1024,26 @@
             <h3 id="game-modal-title" class="font-display text-3xl sm:text-5xl text-white mb-2">
               JETTUS POINT COLLECTING
             </h3>
-            <p id="game-overlay-desc" class="font-mono-tech text-[11px] text-neutral-400 max-w-sm mb-5">
+            <p id="game-overlay-desc" class="font-mono-tech text-[11px] text-neutral-400 max-w-sm mb-4">
               Catch green point boxes (+1, +2, +3, +5, +10) to score. Touching any red box is instant OUT!
             </p>
+
+            <!-- Vehicle Picker (Shown in Car Racing Mode) -->
+            <div id="race-vehicle-picker" class="hidden items-center justify-center gap-2 mb-4">
+              <button type="button" data-player-vehicle="car"
+                class="px-3 py-1.5 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+                DRIVE: CAR
+              </button>
+              <button type="button" data-player-vehicle="auto"
+                class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+                DRIVE: AUTO
+              </button>
+              <button type="button" data-player-vehicle="lorry"
+                class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer">
+                DRIVE: LORRY
+              </button>
+            </div>
+
             <button id="btn-start-game" type="button"
               class="px-6 py-2.5 rounded-full bg-[#FF2A2A] hover:bg-red-500 text-white font-mono-tech text-xs font-bold tracking-widest transition cursor-pointer shadow-lg shadow-red-600/30">
               START SEQUENCE
@@ -1176,21 +1262,26 @@
     </div>
   </div>
 
-  <!-- TRIPLE GAME ENGINE (COLLECT + DODGE + MODERN VECTOR DASH) + WEB AUDIO SFX -->
+  <!-- MULTI-GAME ENGINE (LOBBY + COLLECT + DODGE + VECTOR DASH + CAR RACING WITH AUTO/CAR/LORRY) -->
   <script>
     (function () {
       const modal = document.getElementById('game-modal');
       const closeBtn = document.getElementById('btn-close-game');
       const startBtn = document.getElementById('btn-start-game');
       const sfxBtn = document.getElementById('btn-sfx-toggle');
+      const lobbyView = document.getElementById('games-lobby-view');
+      const playView = document.getElementById('game-play-view');
       const overlay = document.getElementById('game-overlay');
       const statusTag = document.getElementById('game-status-tag');
       const modalTitle = document.getElementById('game-modal-title');
       const overlayDesc = document.getElementById('game-overlay-desc');
+      const vehiclePicker = document.getElementById('race-vehicle-picker');
       const hudBar = document.getElementById('game-hud-bar');
+      const tabLobby = document.getElementById('tab-game-lobby');
       const tabCatch = document.getElementById('tab-game-catch');
       const tabDodge = document.getElementById('tab-game-dodge');
       const tabDash = document.getElementById('tab-game-dash');
+      const tabRace = document.getElementById('tab-game-race');
       const scoreEl = document.getElementById('game-score');
       const bestEl = document.getElementById('game-best');
       const canvas = document.getElementById('avionics-game-canvas');
@@ -1201,6 +1292,113 @@
       const H = 375;
       canvas.width = W;
       canvas.height = H;
+
+      // Load & Auto-Trim Vehicle Sprites (auto.png, car.png, lorry.png)
+      const vehicleSpecs = {
+        auto: {
+          src: './auto.png',
+          w: 32,
+          h: 54,
+          minSpeed: 150,
+          maxSpeed: 205,
+          fallbackFill: '#FACC15',
+          fallbackStroke: '#121212'
+        },
+        car: {
+          src: './car.png',
+          w: 36,
+          h: 64,
+          minSpeed: 195,
+          maxSpeed: 265,
+          fallbackFill: '#3B82F6',
+          fallbackStroke: '#93C5FD'
+        },
+        lorry: {
+          src: './lorry.png',
+          w: 40,
+          h: 92,
+          minSpeed: 130,
+          maxSpeed: 175,
+          fallbackFill: '#F8FAFC',
+          fallbackStroke: '#FF2A2A'
+        }
+      };
+
+      const vehicleSprites = {};
+
+      function createTrimmedSprite(img) {
+        try {
+          const off = document.createElement('canvas');
+          off.width = img.naturalWidth || img.width;
+          off.height = img.naturalHeight || img.height;
+          const octx = off.getContext('2d');
+          octx.drawImage(img, 0, 0);
+          const { data, width, height } = octx.getImageData(0, 0, off.width, off.height);
+
+          const bgR = data[0];
+          const bgG = data[1];
+          const bgB = data[2];
+          const bgA = data[3];
+          const isTransparentBg = bgA < 20;
+
+          let minX = width;
+          let minY = height;
+          let maxX = -1;
+          let maxY = -1;
+
+          for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+              const i = (y * width + x) * 4;
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const a = data[i + 3];
+
+              if (a < 25) continue;
+
+              // Ignore Gemini sparkle watermark in bottom-right corner
+              if (x > width * 0.78 && y > height * 0.78) continue;
+
+              const matchesCorner = !isTransparentBg &&
+                Math.abs(r - bgR) < 26 &&
+                Math.abs(g - bgG) < 26 &&
+                Math.abs(b - bgB) < 26;
+
+              if (matchesCorner) {
+                data[i + 3] = 0;
+              } else {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (maxX > minX && maxY > minY) {
+            octx.putImageData(new ImageData(data, width, height), 0, 0);
+            const cropW = maxX - minX + 1;
+            const cropH = maxY - minY + 1;
+            const trimmed = document.createElement('canvas');
+            trimmed.width = cropW;
+            trimmed.height = cropH;
+            trimmed.getContext('2d').drawImage(off, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+            return trimmed;
+          }
+        } catch (err) {
+          // Fallback to raw image if canvas pixel read is restricted
+        }
+        return img;
+      }
+
+      Object.keys(vehicleSpecs).forEach((type) => {
+        const img = new Image();
+        img.onload = () => {
+          vehicleSprites[type] = createTrimmedSprite(img);
+          if (!running) draw();
+        };
+        img.src = vehicleSpecs[type].src;
+      });
 
       let sfxEnabled = true;
       let audioCtx = null;
@@ -1255,11 +1453,14 @@
         });
       }
 
-      let activeMode = 'catch'; // 'catch' | 'dodge' | 'dash'
+      let viewState = 'lobby'; // 'lobby' | 'play'
+      let activeMode = 'race'; // 'catch' | 'dodge' | 'dash' | 'race'
+      let playerVehicleType = 'car'; // 'car' | 'auto' | 'lorry'
       let bestScores = {
         catch: Number(localStorage.getItem('jetly_catch_best') || localStorage.getItem('jetly_avionics_best') || 0),
         dodge: Number(localStorage.getItem('jetly_dodge_best') || 0),
-        dash: Number(localStorage.getItem('jetly_dash_best') || 0)
+        dash: Number(localStorage.getItem('jetly_dash_best') || 0),
+        race: Number(localStorage.getItem('jetly_race_best') || 0)
       };
 
       let running = false;
@@ -1269,15 +1470,29 @@
       let packets = [];
       let orbs = [];
       let mines = [];
+      let traffic = [];
+      let boosts = [];
       let trail = [];
       let shockwaves = [];
       let particles = [];
       let floatingTexts = [];
+      let roadScroll = 0;
       let spawnTimer = 0;
       let cellTimer = 0;
       let mineTimer = 0;
+      let trafficTimer = 0;
+      let boostTimer = 0;
       let lastTime = 0;
       let keys = { left: false, right: false, up: false, down: false };
+
+      const roadLeft = 135;
+      const roadWidth = 330;
+      const roadLanes = [
+        roadLeft + roadWidth * (1 / 6),
+        roadLeft + roadWidth * (3 / 6),
+        roadLeft + roadWidth * (5 / 6)
+      ];
+      const car = { x: roadLanes[1], y: H - 62, w: 36, h: 64, speed: 325 };
 
       const paddle = { x: W / 2 - 44, y: H - 28, w: 88, h: 12, speed: 440 };
       const runner = { x: W / 2, y: H - 48, r: 12, speed: 340 };
@@ -1292,35 +1507,91 @@
       };
       const pointValues = [1, 2, 3, 5, 10];
 
+      function applyPlayerVehicle(type) {
+        playerVehicleType = type;
+        const spec = vehicleSpecs[type] || vehicleSpecs.car;
+        car.w = spec.w;
+        car.h = spec.h;
+        car.y = H - spec.h / 2 - 14;
+        document.querySelectorAll('[data-player-vehicle]').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-player-vehicle') === type;
+          btn.className = isSelected
+            ? 'px-3 py-1.5 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer';
+        });
+        if (!running && activeMode === 'race') draw();
+      }
+
+      document.querySelectorAll('[data-player-vehicle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const vType = btn.getAttribute('data-player-vehicle');
+          if (vType) applyPlayerVehicle(vType);
+        });
+      });
+
       function syncBestDisplay() {
         if (bestEl) bestEl.textContent = String(bestScores[activeMode] || 0);
+        document.querySelectorAll('[data-best-for]').forEach((el) => {
+          const key = el.getAttribute('data-best-for');
+          if (key && bestScores[key] !== undefined) {
+            el.textContent = String(bestScores[key]);
+          }
+        });
       }
 
       function styleTab(btn, isActive) {
         btn.className = isActive
-          ? 'px-2.5 sm:px-3 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer'
-          : 'px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer';
+          ? 'px-2.5 py-1 rounded-full bg-[#FF2A2A] text-white font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer'
+          : 'px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 font-mono-tech text-[10px] font-bold tracking-wider transition cursor-pointer';
       }
 
-      function setMode(mode) {
+      function syncTabs() {
+        styleTab(tabLobby, viewState === 'lobby');
+        styleTab(tabCatch, viewState === 'play' && activeMode === 'catch');
+        styleTab(tabDodge, viewState === 'play' && activeMode === 'dodge');
+        styleTab(tabDash, viewState === 'play' && activeMode === 'dash');
+        styleTab(tabRace, viewState === 'play' && activeMode === 'race');
+      }
+
+      function showLobby() {
         running = false;
         if (rafId) cancelAnimationFrame(rafId);
+        viewState = 'lobby';
+        syncBestDisplay();
+        syncTabs();
+        lobbyView.classList.remove('hidden');
+        playView.classList.add('hidden');
+        playView.classList.remove('flex');
+      }
+
+      function selectGame(mode) {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        viewState = 'play';
         activeMode = mode;
         score = 0;
         combo = 1;
         packets = [];
         orbs = [];
         mines = [];
+        traffic = [];
+        boosts = [];
         trail = [];
         shockwaves = [];
         particles = [];
         floatingTexts = [];
         scoreEl.textContent = '0';
         syncBestDisplay();
+        syncTabs();
 
-        styleTab(tabCatch, activeMode === 'catch');
-        styleTab(tabDodge, activeMode === 'dodge');
-        styleTab(tabDash, activeMode === 'dash');
+        lobbyView.classList.add('hidden');
+        playView.classList.remove('hidden');
+        playView.classList.add('flex');
+
+        if (vehiclePicker) {
+          vehiclePicker.classList.toggle('hidden', activeMode !== 'race');
+          vehiclePicker.classList.toggle('flex', activeMode === 'race');
+        }
 
         if (activeMode === 'catch') {
           modalTitle.textContent = 'JETTUS POINT COLLECTING';
@@ -1332,11 +1603,16 @@
           statusTag.textContent = 'PULSE DODGE // ARENA SURVIVAL';
           overlayDesc.textContent = 'Move with mouse, touch, or WASD / Arrow keys. Collect green cells (+2) and dodge red hazards!';
           hudBar.innerHTML = '<span>GREEN CELL: <span class="text-emerald-400 font-bold">+2 POINTS</span></span><span>RED HAZARD: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>';
-        } else {
+        } else if (activeMode === 'dash') {
           modalTitle.textContent = 'VECTOR DASH';
           statusTag.textContent = 'VECTOR DASH // AIM & THRUST ARCADE';
-          overlayDesc.textContent = 'Aim with cursor/touch or WASD/Arrows and click/tap/Space to boost-dash into green cores (+5 × combo) while evading red mines!';
+          overlayDesc.textContent = 'Aim with cursor/touch or WASD/Arrows and click/tap/Space to boost-dash into green cores (+5 × combo) past red mines!';
           hudBar.innerHTML = '<span>CORE BOOST: <span class="text-emerald-400 font-bold">+5 × COMBO</span></span><span>RED MINE: <span class="text-[#FF2A2A] font-bold">INSTANT OUT</span></span>';
+        } else {
+          modalTitle.textContent = 'CAR RACING';
+          statusTag.textContent = 'CAR RACING // KERALA HIGHWAY';
+          overlayDesc.textContent = 'Steer left/right to grab +5 green boosts and dodge Autos, Cars, and Lorries on the highway!';
+          hudBar.innerHTML = '<span>NITRO / FUEL: <span class="text-emerald-400 font-bold">+5 POINTS</span></span><span>TRAFFIC: <span class="text-[#FF2A2A] font-bold">AUTO • CAR • LORRY</span></span>';
         }
 
         startBtn.textContent = 'START SEQUENCE';
@@ -1351,7 +1627,7 @@
         if (typeof window.jetlyPlayMusic === 'function') {
           window.jetlyPlayMusic();
         }
-        draw();
+        showLobby();
       }
 
       function closeGame() {
@@ -1394,6 +1670,40 @@
         });
       }
 
+      function spawnTrafficCar() {
+        const pool = ['auto', 'car', 'lorry'];
+        const type = pool[Math.floor(Math.random() * pool.length)];
+        const spec = vehicleSpecs[type];
+        const laneIdx = Math.floor(Math.random() * 3);
+        const laneX = roadLanes[laneIdx];
+
+        const blocked = traffic.some((t) => Math.abs(t.x - laneX) < 36 && t.y < 95);
+        if (blocked) return;
+
+        const speedBoost = Math.min(180, score * 1.9);
+        const baseVy = spec.minSpeed + Math.random() * (spec.maxSpeed - spec.minSpeed);
+        traffic.push({
+          type,
+          x: laneX,
+          y: -spec.h / 2 - 12,
+          w: spec.w,
+          h: spec.h,
+          vy: baseVy + speedBoost
+        });
+      }
+
+      function spawnRaceBoost() {
+        const laneIdx = Math.floor(Math.random() * 3);
+        const speedBoost = Math.min(180, score * 1.8);
+        boosts.push({
+          x: roadLanes[laneIdx],
+          y: -30,
+          w: 28,
+          h: 28,
+          vy: 155 + speedBoost
+        });
+      }
+
       function triggerDash() {
         if (!running || activeMode !== 'dash' || drone.dashCooldown > 0) return;
         sfxDash();
@@ -1413,13 +1723,20 @@
         packets = [];
         orbs = [];
         mines = [];
+        traffic = [];
+        boosts = [];
         trail = [];
         shockwaves = [];
         particles = [];
         floatingTexts = [];
+        roadScroll = 0;
         spawnTimer = 0.15;
         cellTimer = 0.55;
         mineTimer = 0.6;
+        trafficTimer = 0.35;
+        boostTimer = 0.9;
+        car.x = roadLanes[1];
+        applyPlayerVehicle(playerVehicleType);
         paddle.x = W / 2 - paddle.w / 2;
         runner.x = W / 2;
         runner.y = H - 48;
@@ -1435,6 +1752,9 @@
           spawnDashOrb();
           spawnDashMine();
           spawnDashMine();
+        } else if (activeMode === 'race') {
+          spawnTrafficCar();
+          spawnRaceBoost();
         }
 
         scoreEl.textContent = '0';
@@ -1452,10 +1772,11 @@
           localStorage.setItem('jetly_catch_best', String(bestScores.catch));
           localStorage.setItem('jetly_dodge_best', String(bestScores.dodge));
           localStorage.setItem('jetly_dash_best', String(bestScores.dash));
+          localStorage.setItem('jetly_race_best', String(bestScores.race));
           syncBestDisplay();
         }
-        statusTag.textContent = 'CRITICAL HIT — OUT!';
-        overlayDesc.textContent = `You hit a red hazard and are OUT! High score: ${bestScores[activeMode]}.`;
+        statusTag.textContent = 'CRASH / OUT!';
+        overlayDesc.textContent = `Run ended with ${score} pts! High score: ${bestScores[activeMode]}.`;
         startBtn.textContent = 'PLAY AGAIN';
         overlay.classList.remove('hidden');
       }
@@ -1723,13 +2044,87 @@
         }
       }
 
+      function updateRace(dt) {
+        const roadSpeed = 240 + Math.min(220, score * 2);
+        roadScroll = (roadScroll + roadSpeed * dt) % 40;
+
+        if (keys.left) car.x -= car.speed * dt;
+        if (keys.right) car.x += car.speed * dt;
+        car.x = Math.max(roadLeft + car.w / 2 + 8, Math.min(roadLeft + roadWidth - car.w / 2 - 8, car.x));
+
+        trafficTimer -= dt;
+        if (trafficTimer <= 0) {
+          spawnTrafficCar();
+          trafficTimer = Math.max(0.45, 0.92 - score * 0.004);
+        }
+
+        boostTimer -= dt;
+        if (boostTimer <= 0) {
+          spawnRaceBoost();
+          boostTimer = 1.45;
+        }
+
+        const pLeft = car.x - car.w / 2 + 4;
+        const pRight = car.x + car.w / 2 - 4;
+        const pTop = car.y - car.h / 2 + 4;
+        const pBottom = car.y + car.h / 2 - 4;
+
+        for (let i = boosts.length - 1; i >= 0; i--) {
+          const b = boosts[i];
+          b.y += b.vy * dt;
+
+          const hitBoost =
+            b.x - b.w / 2 < pRight &&
+            b.x + b.w / 2 > pLeft &&
+            b.y - b.h / 2 < pBottom &&
+            b.y + b.h / 2 > pTop;
+
+          if (hitBoost) {
+            score += 5;
+            scoreEl.textContent = String(score);
+            sfxScore(5);
+            emitParticles(b.x, b.y, '#10B981');
+            floatingTexts.push({ x: b.x, y: b.y - 8, text: '+5', life: 0.65 });
+            boosts.splice(i, 1);
+            continue;
+          }
+
+          if (b.y > H + 30) boosts.splice(i, 1);
+        }
+
+        for (let i = traffic.length - 1; i >= 0; i--) {
+          const t = traffic[i];
+          t.y += t.vy * dt;
+
+          const hitCar =
+            t.x - t.w / 2 + 4 < pRight &&
+            t.x + t.w / 2 - 4 > pLeft &&
+            t.y - t.h / 2 + 4 < pBottom &&
+            t.y + t.h / 2 - 4 > pTop;
+
+          if (hitCar) {
+            emitParticles(car.x, car.y - 10, '#FF2A2A');
+            shockwaves.push({ x: car.x, y: car.y, r: 8, maxR: 48, life: 0.32, color: '#FF2A2A' });
+            draw();
+            endGame();
+            return;
+          }
+
+          if (t.y > H + 70) {
+            traffic.splice(i, 1);
+          }
+        }
+      }
+
       function update(dt) {
         if (activeMode === 'catch') {
           updateCatch(dt);
         } else if (activeMode === 'dodge') {
           updateDodge(dt);
-        } else {
+        } else if (activeMode === 'dash') {
           updateDash(dt);
+        } else {
+          updateRace(dt);
         }
         if (!running) return;
 
@@ -1761,6 +2156,42 @@
         }
       }
 
+      function drawVehicle(type, cx, cy, w, h, isPlayer) {
+        const spec = vehicleSpecs[type] || vehicleSpecs.car;
+        const sprite = vehicleSprites[type];
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, 3, w * 0.48, h * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isPlayer) {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6);
+        }
+
+        if (sprite) {
+          ctx.drawImage(sprite, -w / 2, -h / 2, w, h);
+        } else {
+          ctx.fillStyle = spec.fallbackFill;
+          ctx.strokeStyle = spec.fallbackStroke;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h / 2, w, h, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#0A0A0A';
+          ctx.fillRect(-w / 2 + 5, -h / 2 + 10, w - 10, h * 0.32);
+        }
+
+        ctx.restore();
+      }
+
       function draw() {
         ctx.fillStyle = '#0A0A0A';
         ctx.fillRect(0, 0, W, H);
@@ -1784,7 +2215,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        if (activeMode !== 'dash') {
+        if (activeMode === 'catch' || activeMode === 'dodge') {
           packets.forEach((p) => {
             ctx.fillStyle = p.isPointBox ? 'rgba(16, 185, 129, 0.22)' : 'rgba(255, 42, 42, 0.28)';
             ctx.strokeStyle = p.isPointBox ? '#10B981' : '#FF2A2A';
@@ -1795,14 +2226,12 @@
             ctx.fillStyle = p.isPointBox ? '#34D399' : '#FF4D4D';
             ctx.fillText(p.label, p.x + p.w / 2, p.y + p.h / 2 + 0.5);
           });
-        } else {
-          // Radar ring motif in center
+        } else if (activeMode === 'dash') {
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
           ctx.beginPath();
           ctx.arc(W / 2, H / 2, 85, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Shockwaves
           shockwaves.forEach((sw) => {
             ctx.save();
             ctx.globalAlpha = Math.max(0, sw.life / 0.35);
@@ -1814,7 +2243,6 @@
             ctx.restore();
           });
 
-          // Motion trail
           trail.forEach((tr, idx) => {
             const ratio = (idx + 1) / trail.length;
             ctx.save();
@@ -1826,7 +2254,6 @@
             ctx.restore();
           });
 
-          // Green Energy Cores (+5)
           orbs.forEach((o) => {
             const ringR = o.r + 4 + Math.sin(o.pulse) * 2.5;
             ctx.save();
@@ -1850,7 +2277,6 @@
             ctx.restore();
           });
 
-          // Red Hazard Mines (OUT)
           mines.forEach((m) => {
             ctx.save();
             ctx.translate(m.x, m.y);
@@ -1877,7 +2303,6 @@
             ctx.restore();
           });
 
-          // Aim vector line + Dash Drone
           ctx.save();
           ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
           ctx.setLineDash([4, 4]);
@@ -1909,6 +2334,58 @@
             ctx.fillText(`COMBO ${combo}x`, 12, 18);
             ctx.textAlign = 'center';
           }
+        } else {
+          ctx.fillStyle = '#181818';
+          ctx.fillRect(roadLeft, 0, roadWidth, H);
+
+          ctx.strokeStyle = '#FF2A2A';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(roadLeft, 0);
+          ctx.lineTo(roadLeft, H);
+          ctx.moveTo(roadLeft + roadWidth, 0);
+          ctx.lineTo(roadLeft + roadWidth, H);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([18, 22]);
+          ctx.lineDashOffset = -roadScroll;
+          [roadLeft + roadWidth / 3, roadLeft + (roadWidth * 2) / 3].forEach((lx) => {
+            ctx.beginPath();
+            ctx.moveTo(lx, 0);
+            ctx.lineTo(lx, H);
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+
+          boosts.forEach((b) => {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 2;
+            ctx.fillRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
+            ctx.strokeRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
+            ctx.fillStyle = '#34D399';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.fillText('+5', b.x, b.y + 0.5);
+          });
+
+          traffic.forEach((t) => {
+            drawVehicle(t.type, t.x, t.y, t.w, t.h, false);
+          });
+
+          drawVehicle(playerVehicleType, car.x, car.y, car.w, car.h, true);
+
+          shockwaves.forEach((sw) => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, sw.life / 0.32);
+            ctx.strokeStyle = sw.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
         }
 
         ctx.font = 'bold 12px "JetBrains Mono", monospace';
@@ -1962,8 +2439,10 @@
         } else if (activeMode === 'dodge') {
           runner.x = Math.max(runner.r + 6, Math.min(W - runner.r - 6, relX));
           runner.y = Math.max(runner.r + 6, Math.min(H - runner.r - 6, relY));
-        } else {
+        } else if (activeMode === 'dash') {
           drone.aimAngle = Math.atan2(relY - drone.y, relX - drone.x);
+        } else {
+          car.x = Math.max(roadLeft + car.w / 2 + 8, Math.min(roadLeft + roadWidth - car.w / 2 - 8, relX));
         }
       }
 
@@ -1996,9 +2475,18 @@
         if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
       });
 
-      tabCatch.addEventListener('click', () => setMode('catch'));
-      tabDodge.addEventListener('click', () => setMode('dodge'));
-      tabDash.addEventListener('click', () => setMode('dash'));
+      tabLobby.addEventListener('click', showLobby);
+      tabCatch.addEventListener('click', () => selectGame('catch'));
+      tabDodge.addEventListener('click', () => selectGame('dodge'));
+      tabDash.addEventListener('click', () => selectGame('dash'));
+      tabRace.addEventListener('click', () => selectGame('race'));
+
+      document.querySelectorAll('[data-select-game]').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', () => {
+          const mode = cardBtn.getAttribute('data-select-game');
+          if (mode) selectGame(mode);
+        });
+      });
 
       document.querySelectorAll('[data-open-game]').forEach((btn) => {
         btn.addEventListener('click', openGame);
